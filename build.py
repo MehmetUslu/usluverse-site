@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+"""Generates the static usluverse.com site: studio home + Snip & Spa pages (EN at root, TR under /tr/)."""
+import os, sys
+
+OUT = sys.argv[1]
+EMAIL = "usluverse@gmail.com"
+NAME = "Snip &amp; Spa: Salon Tycoon"
+SHORT = "Snip &amp; Spa"
+DEV = "Usluverse"
+GAME = "snip-and-spa/"
+DAYS = {"en": "30 days", "tr": "30 gün"}
+UPDATED = {"en": "December 15, 2026", "tr": "15 Aralık 2026"}
+
+def todo(t):
+    return f'<mark class="todo">[{t}]</mark>'
+
+def LOGO(root, cls='logo'):
+    return f'<img class="{cls}" src="{root}assets/usluverse-mark.svg" alt="" width="720" height="735">'
+
+T = {
+ "en": {
+  "gnav": [("", "Snip &amp; Spa"), ("privacy/", "Privacy"), ("support/", "Support"), ("delete/", "Delete data")],
+  "snav": [("", "Home"), ("#games", "Games"), ("#contact", "Contact")],
+  "other": "Türkçe",
+  "tag": "Start with one barber chair. Build a beauty empire.",
+  "lead": "Cut hair, run the spa, hire staff and open eight salons, from a corner barber shop to a luxury mall studio. A cozy tycoon game for phones and tablets.",
+  "soon": "Coming soon to the App Store and Google Play",
+  "feat": [
+   ("Barber, hair and spa in one game", "Haircuts, coloring, nails and spa care. Each salon adds new services and new customers."),
+   ("Eight salons to unlock", "Grow from a neighborhood barber to a glamorous mall studio, each with its own look."),
+   ("Earn while you're away", "Your staff keep working while you're offline, and the till is waiting when you come back."),
+   ("Small and light", "A small download that runs smoothly on most phones and tablets."),
+  ],
+  "alt1": "Gameplay: a busy beauty studio with customers and staff",
+  "alt2": "Gameplay: the first neighborhood barber shop",
+  "foot_contact": "Contact",
+  "s_kicker": "Technology &amp; Innovation",
+  "s_tag": "Building Beyond Ideas.",
+  "s_lead": "Usluverse is an independent studio making games, software and AI products.",
+  "s_games": "Usluverse Games",
+  "s_games_lead": "Mobile and PC games.",
+  "s_game_cta": "See the game",
+  "s_contact": "Contact",
+  "s_contact_lead": "For business, press or player support, write to us:",
+  "s_game_desc": "A cozy salon tycoon: barber, hair and spa in one game. Coming soon to iPhone, iPad and Android.",
+  "s_desc": "Usluverse: technology and innovation studio. Games, software and AI products.",
+ },
+ "tr": {
+  "gnav": [("", "Snip &amp; Spa"), ("privacy/", "Gizlilik"), ("support/", "Destek"), ("delete/", "Veri silme")],
+  "snav": [("", "Ana sayfa"), ("#games", "Oyunlar"), ("#contact", "İletişim")],
+  "other": "English",
+  "tag": "Tek bir berber koltuğuyla başla, kendi güzellik imparatorluğunu kur.",
+  "lead": "Saç kes, spayı yönet, personel al ve mahalle berberinden lüks AVM stüdyosuna kadar sekiz salon aç. Telefon ve tablet için keyifli bir işletme oyunu.",
+  "soon": "Yakında App Store ve Google Play'de",
+  "feat": [
+   ("Berber, kuaför ve spa tek oyunda", "Saç kesimi, boya, manikür ve spa bakımı. Her salon yeni hizmetler ve yeni müşteriler getirir."),
+   ("Açılacak sekiz salon", "Mahalle berberinden göz alıcı bir AVM stüdyosuna büyü, her salonun kendi tarzı var."),
+   ("Sen yokken de kazan", "Çevrimdışıyken personelin çalışmaya devam eder, döndüğünde kasa seni bekler."),
+   ("Küçük ve hafif", "Küçük indirme boyutu, çoğu telefon ve tablette akıcı çalışır."),
+  ],
+  "alt1": "Oyun içi: müşteri ve personelle dolu bir güzellik stüdyosu",
+  "alt2": "Oyun içi: ilk mahalle berberi",
+  "foot_contact": "İletişim",
+  "s_kicker": "Teknoloji &amp; İnovasyon",
+  "s_tag": "Building Beyond Ideas.",
+  "s_lead": "Usluverse; oyun, yazılım ve yapay zekâ ürünleri geliştiren bağımsız bir stüdyo.",
+  "s_games": "Usluverse Games",
+  "s_games_lead": "Mobil ve PC oyunları.",
+  "s_game_cta": "Oyunu incele",
+  "s_contact": "İletişim",
+  "s_contact_lead": "İş birliği, basın veya oyuncu desteği için bize yaz:",
+  "s_game_desc": "Keyifli bir salon işletme oyunu: berber, kuaför ve spa tek oyunda. Yakında iPhone, iPad ve Android'de.",
+  "s_desc": "Usluverse: teknoloji ve inovasyon stüdyosu. Oyunlar, yazılım ve yapay zekâ ürünleri.",
+ },
+}
+
+def page(lang, path, title, body, desc, game=True):
+    t = T[lang]
+    full = (GAME if game else "") + path
+    depth = full.count("/") + (1 if lang == "tr" else 0)
+    root = "../" * depth
+    langroot = root + ("tr/" if lang == "tr" else "")
+    other = root + ("" if lang == "tr" else "tr/") + full
+    alt_lang = "tr" if lang == "en" else "en"
+    if game:
+        base = langroot + GAME
+        nav = "".join(f'<a href="{base}{h}"{" aria-current=page" if h == path else ""}>{l}</a>' for h, l in t["gnav"])
+        foot_links = " · ".join(f'<a href="{base}{h}">{l}</a>' for h, l in t["gnav"][1:])
+        full_title = f"{title} · {SHORT}" if path else NAME
+        sub = f'<span class="sub">Games</span>'
+    else:
+        nav = "".join(f'<a href="{langroot}{h}"{" aria-current=page" if h == "" else ""}>{l}</a>' for h, l in t["snav"])
+        foot_links = " · ".join(f'<a href="{langroot}{GAME}{h}">{SHORT} {l}</a>' for h, l in t["gnav"][1:2])
+        full_title = title
+        sub = ""
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{full_title}</title>
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#0B1E3C">
+<link rel="alternate" hreflang="{alt_lang}" href="{other}">
+<link rel="preload" href="{root}assets/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{root}assets/style.css">
+<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
+</head>
+<body class="{'game' if game else 'studio'}">
+<header class="top"><div class="wrap">
+<a class="brand" href="{langroot}">{LOGO(root)}<span>USLUVERSE</span>{sub}</a>
+<nav>{nav}<a class="lang" href="{other}" hreflang="{alt_lang}" lang="{alt_lang}">{t['other']}</a></nav>
+</div></header>
+<main>
+{body}
+</main>
+<footer><div class="wrap">
+<p>© 2026 {DEV} · {t['foot_contact']}: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<p>{foot_links}</p>
+</div></footer>
+</body>
+</html>
+"""
+
+def studio(lang):
+    t = T[lang]
+    root = "../" if lang == "tr" else ""
+    langroot = "" 
+    body = f"""<section class="s-hero"><div class="wrap">
+{LOGO(root, 'logo big')}
+<h1>USLUVERSE</h1>
+<p class="kicker">{t['s_kicker']}</p>
+<p class="s-tag">{t['s_tag']}</p>
+<p class="lead">{t['s_lead']}</p>
+</div></section>
+<section class="wrap" id="games">
+<h2 class="sec">{t['s_games']}</h2>
+<p class="muted">{t['s_games_lead']}</p>
+<a class="game-card" href="{GAME}">
+<img src="{root}assets/shot-salon.jpg" alt="{t['alt1']}" width="540" height="1173" loading="lazy">
+<div><h3>{NAME}</h3><p>{t['s_game_desc']}</p><span class="btn">{t['s_game_cta']} →</span></div>
+</a>
+</section>
+<section class="wrap" id="contact">
+<h2 class="sec">{t['s_contact']}</h2>
+<p>{t['s_contact_lead']} <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+</section>
+"""
+    return page(lang, "", "Usluverse · Building Beyond Ideas", body, t["s_desc"], game=False)
+
+def home(lang):
+    t = T[lang]
+    root = "../../" if lang == "tr" else "../"
+    feats = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in t["feat"])
+    body = f"""<section class="hero"><div class="wrap hero-grid">
+<div>
+<p class="kicker">Usluverse Games</p>
+<h1>{NAME}</h1>
+<p class="tag">{t['tag']}</p>
+<p class="lead">{t['lead']}</p>
+<p class="badge">{t['soon']}</p>
+</div>
+<div class="shots">
+<img src="{root}assets/shot-start.jpg" alt="{t['alt2']}" width="540" height="1174" loading="lazy">
+<img src="{root}assets/shot-salon.jpg" alt="{t['alt1']}" width="540" height="1173">
+</div>
+</div></section>
+<section class="wrap"><ul class="features">{feats}</ul></section>
+"""
+    return page(lang, "", NAME, body, t["tag"])
+
+def write(lang, path, html):
+    d = os.path.join(OUT, "tr" if lang == "tr" else "", path)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+
+# ---------------- privacy ----------------
+def privacy(lang):
+    del_link = "../delete/"
+    if lang == "tr":
+        b = f"""<article class="wrap doc">
+<h1>Gizlilik Politikası</h1>
+<p class="meta">Son güncelleme: {UPDATED['tr']}</p>
+<p><strong>Uygulama:</strong> {NAME}<br><strong>Geliştirici:</strong> {DEV}<br>
+<strong>İletişim:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a><br>
+<strong>Hesap ve veri silme talebi (web):</strong> <a href="{del_link}">Veri silme sayfası</a></p>
+
+<h2>Topladığımız veriler</h2>
+<p>{SHORT} adınızı, e-postanızı, telefonunuzu, hassas konumunuzu, rehberinizi veya fotoğraflarınızı istemez ve toplamaz.</p>
+<ul>
+<li><strong>Oyun ilerlemesi</strong> (para, seviye, salonlar, görevler, başarımlar) cihazınızda saklanır. Ayrıca, cihaz değiştirdiğinizde ilerlemeniz kaybolmasın diye Unity Gaming Services'in <strong>Cloud Save</strong> hizmetine yedeklenir.</li>
+<li><strong>Oyuncu kimliği:</strong> Bulut yedeği için Unity <strong>Authentication</strong> hizmeti size otomatik olarak anonim bir oyuncu kimliği verir. Sizden giriş istenmez.</li>
+<li><strong>Kullanıcı adı ve şifre (isteğe bağlı):</strong> "Kaydımı koru" seçeneğini kullanırsanız belirlediğiniz kullanıcı adı ve şifre, kaydınızı başka cihazda (Android, iPhone, iPad) almanız için Unity Authentication'da saklanır. Şifrenizi biz göremeyiz. Kullanıcı adınız başka oyunculara gösterilmez.</li>
+<li>Unity bu hizmetleri çalıştırırken IP adresinizden kaba konum ve tanı bilgisi işleyebilir.</li>
+<li>Oyun içi olay kayıtları yalnızca cihazınızda tutulur, bize gönderilmez.</li>
+<li>Dil, ses, bildirim ve reklam tercihleriniz yalnızca cihazınızda tutulur.</li>
+</ul>
+
+<h2>Reklamlar</h2>
+<p>Oyun, reklam göstermek için Unity LevelPlay reklam uyumlulaştırma hizmetini ve Unity Ads reklam ağını kullanır. Ödüllü reklamlar yalnızca siz izlemeyi seçtiğinizde gösterilir; ara reklamlar seyrek gösterilir ve herhangi bir satın alım yaptığınızda kapanır.</p>
+<p>LevelPlay ve reklam ağları reklam sunmak, ölçmek ve dolandırıcılığı önlemek için cihazınızın reklam kimliği (Android), IP adresi (kaba konum), cihaz modeli, işletim sistemi, dil, reklam etkileşimleri ve tanı bilgileri gibi verileri toplayabilir. Bu verilerin işlenmesi ilgili şirketlerin kendi politikalarına tabidir:</p>
+<ul>
+<li>Unity: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></li>
+<li>Google: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
+<li>Apple: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
+</ul>
+<p><strong>Reklam tercihi:</strong> Oyun, eğitim bittiğinde reklamların ilgi alanlarınıza göre kişiselleştirilip kişiselleştirilmeyeceğini sorar. Karar verene kadar reklamlar kişiselleştirilmez. Kararınızı istediğiniz zaman oyunda AYARLAR &gt; REKLAM TERCİHLERİ bölümünden değiştirebilirsiniz.</p>
+<p>Android: reklam kişiselleştirmesini cihazınızın Ayarlar &gt; Google &gt; Reklamlar bölümünden kapatabilir veya reklam kimliğinizi silebilirsiniz.</p>
+<p>iPhone/iPad: Oyun, uygulamalar arası izleme izni (App Tracking Transparency) <strong>istemez</strong>; reklam kimliğiniz (IDFA) okunmaz.</p>
+
+<h2>ABD'de yaşayanlar için: kişisel bilgilerin satılması veya paylaşılması</h2>
+<p>Bazı ABD eyaletlerinin yasaları (ör. Kaliforniya CCPA/CPRA), reklam ortaklarıyla yapılan veri paylaşımını "satma" veya "çapraz bağlamlı davranışsal reklam için paylaşma" sayabilir. Yukarıda anılan reklam verileri (cihaz kimliği, kaba konum, reklam etkileşimleri, satın alma bilgisi) reklam sunmak için Unity'ye ve reklam ağlarına iletilir.</p>
+<ul>
+<li><strong>Varsayılan:</strong> Reklam tercihinizi bildirene kadar, ve "KİŞİSELLEŞTİRİLMESİN" seçerseniz, oyun reklam altyapısına sizin <strong>satma/paylaşmadan çıktığınızı</strong> bildirir. Reklam görmeye devam edersiniz, ancak reklamlar kişiselleştirilmez.</li>
+<li><strong>Tercihinizi değiştirmek:</strong> Oyunda AYARLAR &gt; REKLAM TERCİHLERİ. "KİŞİSELLEŞTİRİLSİN" seçerseniz bu paylaşıma izin vermiş olursunuz; istediğiniz zaman geri alabilirsiniz.</li>
+<li>Hassas kişisel bilgi toplamayız. 16 yaşından küçük olduğunu bildiğimiz kişilerin bilgilerini satmayız veya paylaşmayız.</li>
+<li>Bilgilerinize erişme, düzeltilmesini veya silinmesini isteme haklarınızı yukarıdaki iletişim adresinden kullanabilirsiniz; bu haklarınızı kullandığınız için size farklı davranılmaz. Talepleri {DAYS['tr']} içinde yanıtlarız. Hesabın size ait olduğunu doğrulamak için oyunda kullandığınız kullanıcı adını isteriz.</li>
+</ul>
+
+<h2>Uygulama içi satın alma</h2>
+<p>İsteğe bağlı satın alımların ödemesi tamamen Google Play (Android) veya Apple App Store (iPhone, iPad) tarafından yürütülür. Kart veya ödeme bilgilerinize erişmeyiz. Satın alımlarınız her mağazanın kendi "Satın Alımları Geri Yükle" özelliğiyle geri gelir; bir mağazada yapılan satın alım diğer mağazaya taşınmaz.</p>
+
+<h2>Bildirimler</h2>
+<p>İzin verirseniz oyun, cihazınızda yerel olarak planlanan hatırlatma bildirimleri gönderir (ör. kasanız dolduğunda, hafta sonu etkinliği başladığında). Gece 22:00–09:00 arasında ve günde birden fazla bildirim gönderilmez. Bildirimler sunucu üzerinden gönderilmez ve hiçbir veri paylaşılmaz.</p>
+
+<h2>Verilerin saklanması ve silinmesi</h2>
+<ul>
+<li><strong>Bulut kaydı ve hesap:</strong> Oyunda AYARLAR &gt; BULUT KAYIT &gt; HESABI SİL ile hesabınızı ve buluttaki kaydınızı kalıcı olarak silebilirsiniz. Oyunu kaldırdıysanız <a href="{del_link}">veri silme sayfasından</a> silme talebinde bulunabilirsiniz. Talepler {DAYS['tr']} içinde yerine getirilir.</li>
+<li><strong>Cihazdaki kayıt:</strong> Uygulamayı kaldırarak veya uygulama verilerini temizleyerek silebilirsiniz.</li>
+<li>Bulut kaydı, hesabınızı silene kadar saklanır.</li>
+<li>Reklam verileri için cihazınızın reklam ayarlarını ve ilgili şirketlerin politikalarındaki talep yollarını kullanabilirsiniz.</li>
+</ul>
+
+<h2>Çocuklar</h2>
+<p>Oyun 13 yaş ve üzeri genel kitleye yöneliktir. 13 yaşın altındaki çocuklardan bilerek kişisel veri toplamayız. Bir ebeveyn veya vasi olarak endişeniz varsa yukarıdaki adrese yazabilirsiniz.</p>
+
+<h2>Değişiklikler</h2>
+<p>Bu politika güncellenirse yeni tarih yukarıya yazılır.</p>
+</article>"""
+        return page("tr", "privacy/", "Gizlilik Politikası", b, f"{SHORT} gizlilik politikası")
+    b = f"""<article class="wrap doc">
+<h1>Privacy Policy</h1>
+<p class="meta">Last updated: {UPDATED['en']}</p>
+<p><strong>App:</strong> {NAME}<br><strong>Developer:</strong> {DEV}<br>
+<strong>Contact:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a><br>
+<strong>Account and data deletion requests (web):</strong> <a href="{del_link}">Data deletion page</a></p>
+
+<h2>Data we collect</h2>
+<p>{SHORT} does not ask for or collect your name, email address, phone number, precise location, contacts or photos.</p>
+<ul>
+<li><strong>Game progress</strong> (money, level, salons, quests, achievements) is stored on your device. It is also backed up to Unity Gaming Services' <strong>Cloud Save</strong> so you don't lose your progress when you change devices.</li>
+<li><strong>Player ID:</strong> For the cloud backup, Unity's <strong>Authentication</strong> service automatically gives you an anonymous player ID. You are not asked to sign in.</li>
+<li><strong>Username and password (optional):</strong> If you use the "PROTECT MY SAVE" option, the username and password you choose are stored in Unity Authentication so you can load your save on another device (Android, iPhone, iPad). We cannot see your password. Your username is not shown to other players.</li>
+<li>While running these services, Unity may process coarse location derived from your IP address and diagnostic information.</li>
+<li>In-game event logs are kept only on your device and are not sent to us.</li>
+<li>Your language, sound, notification and ad preferences are kept only on your device.</li>
+</ul>
+
+<h2>Advertising</h2>
+<p>The game uses the Unity LevelPlay ad mediation service and the Unity Ads ad network to show ads. Rewarded ads are shown only when you choose to watch them; interstitial ads are shown rarely and are turned off once you make any purchase.</p>
+<p>LevelPlay and ad networks may collect data such as your device's advertising ID (Android), IP address (coarse location), device model, operating system, language, ad interactions and diagnostic information to serve and measure ads and to prevent fraud. This processing is governed by those companies' own policies:</p>
+<ul>
+<li>Unity: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></li>
+<li>Google: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
+<li>Apple: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li>
+</ul>
+<p><strong>Ad preference:</strong> When the tutorial ends, the game asks whether ads may be personalized to your interests. Until you decide, ads are not personalized. You can change your choice at any time in the game under SETTINGS &gt; AD PREFERENCES.</p>
+<p>Android: you can turn off ad personalization or delete your advertising ID in your device's Settings &gt; Google &gt; Ads.</p>
+<p>iPhone/iPad: the game does <strong>not</strong> request App Tracking Transparency permission, and your advertising identifier (IDFA) is not read.</p>
+
+<h2>For US residents: sale or sharing of personal information</h2>
+<p>Laws in some US states (e.g. California's CCPA/CPRA) may treat data sharing with advertising partners as a "sale" or as "sharing for cross-context behavioral advertising". The advertising data described above (device identifier, coarse location, ad interactions, purchase information) is sent to Unity and ad networks to serve ads.</p>
+<ul>
+<li><strong>Default:</strong> Until you state your ad preference, and if you choose "DON'T PERSONALIZE", the game tells the ad system that you have <strong>opted out of sale/sharing</strong>. You will still see ads, but they will not be personalized.</li>
+<li><strong>Changing your choice:</strong> In the game, SETTINGS &gt; AD PREFERENCES. Choosing "PERSONALIZE ADS" allows this sharing; you can withdraw it at any time.</li>
+<li>We do not collect sensitive personal information. We do not sell or share the information of people we know to be under 16.</li>
+<li>You can exercise your rights to access, correct or delete your information through the contact address above; you will not be treated differently for exercising these rights. We respond to requests within {DAYS['en']}. To confirm the account is yours, we ask for the username you use in the game.</li>
+</ul>
+
+<h2>In-app purchases</h2>
+<p>Payment for optional purchases is handled entirely by Google Play (Android) or the Apple App Store (iPhone, iPad). We have no access to your card or payment details. Purchases can be restored with each store's own "Restore Purchases" feature; a purchase made in one store does not carry over to the other.</p>
+
+<h2>Notifications</h2>
+<p>If you allow it, the game sends reminder notifications scheduled locally on your device (e.g. when your till is full or a weekend event starts). No notifications are sent between 22:00 and 09:00, and no more than one per day. Notifications are not sent through a server and no data is shared.</p>
+
+<h2>Data retention and deletion</h2>
+<ul>
+<li><strong>Cloud save and account:</strong> You can permanently delete your account and cloud save in the game under SETTINGS &gt; CLOUD SAVE &gt; DELETE ACCOUNT. If you have uninstalled the game, you can request deletion on the <a href="{del_link}">data deletion page</a>. Requests are completed within {DAYS['en']}.</li>
+<li><strong>Save on your device:</strong> You can delete it by uninstalling the app or clearing its data.</li>
+<li>The cloud save is kept until you delete your account.</li>
+<li>For advertising data, use your device's ad settings and the request options in the respective companies' policies.</li>
+</ul>
+
+<h2>Children</h2>
+<p>The game is intended for a general audience aged 13 and over. We do not knowingly collect personal data from children under 13. If you are a parent or guardian with concerns, you can write to the address above.</p>
+
+<h2>Changes</h2>
+<p>If this policy is updated, the new date is shown at the top.</p>
+<p class="meta">This English version is a translation of the Turkish policy.</p>
+</article>"""
+    return page("en", "privacy/", "Privacy Policy", b, f"{SHORT} privacy policy")
+
+# ---------------- support ----------------
+def support(lang):
+    if lang == "tr":
+        b = f"""<article class="wrap doc">
+<h1>Destek</h1>
+<p>Bir sorun mu yaşıyorsun, ya da bir önerin mi var? Bize <a href="mailto:{EMAIL}?subject=Snip%20%26%20Spa%20destek">{EMAIL}</a> adresinden yaz. Yazarken cihaz modelini, işletim sistemi sürümünü ve sorunu kısaca anlatman işimizi hızlandırır.</p>
+<h2>Sık sorulan sorular</h2>
+<h3>Telefonumu değiştirdim, ilerlemem ne olacak?</h3>
+<p>İlerlemen buluta otomatik yedeklenir. Başka bir cihazda (Android, iPhone veya iPad) devam etmek için önce eski cihazda AYARLAR &gt; BULUT KAYIT bölümünden <strong>KAYDIMI KORU</strong> ile bir kullanıcı adı ve şifre belirle, sonra yeni cihazda aynı bilgilerle giriş yap.</p>
+<h3>Satın aldığım ürün görünmüyor.</h3>
+<p>Oyunun ayarlarındaki "Satın Alımları Geri Yükle" seçeneğini kullan. Satın alımlar yalnızca yapıldıkları mağazada geri gelir: Google Play'de alınan bir ürün App Store'a taşınmaz, tersi de geçerli. Ödeme ve iade işlemleri Google Play veya Apple tarafından yürütülür.</p>
+<h3>Reklamları nasıl azaltırım?</h3>
+<p>Ödüllü reklamlar yalnızca sen izlemeyi seçtiğinde gösterilir. Ara reklamlar seyrektir ve herhangi bir satın alım yaptığında kapanır. Reklamların kişiselleştirilmesini AYARLAR &gt; REKLAM TERCİHLERİ bölümünden değiştirebilirsin.</p>
+<h3>Bildirimleri nasıl kapatırım?</h3>
+<p>Oyunun ayarlarından ya da cihazının bildirim ayarlarından kapatabilirsin.</p>
+<h3>Hesabımı ve verilerimi nasıl silerim?</h3>
+<p>Oyunda AYARLAR &gt; BULUT KAYIT &gt; HESABI SİL. Oyunu kaldırdıysan <a href="../delete/">veri silme sayfasına</a> bak.</p>
+<p class="meta">Gizlilikle ilgili ayrıntılar için <a href="../privacy/">gizlilik politikası</a>.</p>
+</article>"""
+        return page("tr", "support/", "Destek", b, f"{SHORT} destek ve sık sorulan sorular")
+    b = f"""<article class="wrap doc">
+<h1>Support</h1>
+<p>Having a problem, or have an idea? Write to us at <a href="mailto:{EMAIL}?subject=Snip%20%26%20Spa%20support">{EMAIL}</a>. Including your device model, OS version and a short description of the problem helps us answer faster.</p>
+<h2>Frequently asked questions</h2>
+<h3>I changed my phone. What happens to my progress?</h3>
+<p>Your progress is backed up to the cloud automatically. To continue on another device (Android, iPhone or iPad), first set a username and password with "PROTECT MY SAVE" under SETTINGS &gt; CLOUD SAVE on your old device, then sign in with the same details on the new one.</p>
+<h3>A purchase is missing.</h3>
+<p>Use "Restore Purchases" in the game's settings. Purchases are restored only in the store where they were made: an item bought on Google Play does not carry over to the App Store, and vice versa. Payments and refunds are handled by Google Play or Apple.</p>
+<h3>How can I see fewer ads?</h3>
+<p>Rewarded ads only play when you choose to watch them. Interstitial ads are rare and are turned off once you make any purchase. You can change ad personalization under SETTINGS &gt; AD PREFERENCES.</p>
+<h3>How do I turn off notifications?</h3>
+<p>In the game's settings, or in your device's notification settings.</p>
+<h3>How do I delete my account and data?</h3>
+<p>In the game: SETTINGS &gt; CLOUD SAVE &gt; DELETE ACCOUNT. If you have uninstalled the game, see the <a href="../delete/">data deletion page</a>.</p>
+<p class="meta">For privacy details, see the <a href="../privacy/">privacy policy</a>.</p>
+</article>"""
+    return page("en", "support/", "Support", b, f"{SHORT} support and FAQ")
+
+# ---------------- delete ----------------
+def delete(lang):
+    if lang == "tr":
+        mail = f"mailto:{EMAIL}?subject=Snip%20%26%20Spa%20veri%20silme%20talebi"
+        b = f"""<article class="wrap doc">
+<h1>Hesap ve veri silme</h1>
+<p>Bu sayfa, {DEV} tarafından geliştirilen <strong>{NAME}</strong> oyunundaki hesabını ve verilerini nasıl sildirebileceğini anlatır.</p>
+<h2>1. Oyunun içinden (en hızlı yol)</h2>
+<ol>
+<li>Oyunu aç ve <strong>AYARLAR</strong>'a gir.</li>
+<li><strong>BULUT KAYIT</strong> bölümünü aç.</li>
+<li><strong>HESABI SİL</strong>'e dokun ve onayla.</li>
+</ol>
+<p>HESABI SİL düğmesi, aynı ekrandaki <strong>KAYDIMI KORU</strong> ile bir kullanıcı adı belirledikten sonra görünür.</p>
+<p>Hesabın ve buluttaki kaydın hemen ve kalıcı olarak silinir.</p>
+<h2>2. Oyunu kaldırdıysan: e-posta ile</h2>
+<p><a href="{mail}">{EMAIL}</a> adresine "Veri silme talebi" konulu bir e-posta gönder. E-postaya şunları yaz:</p>
+<ul>
+<li><strong>KAYDIMI KORU</strong> ile belirlediğin <strong>kullanıcı adı</strong>,</li>
+<li>oyunu hangi platformda oynadığın (Android, iPhone, iPad).</li>
+</ul>
+<p>Kullanıcı adı belirlemediysen hesabın anonimdir ve bize hangi kaydın sana ait olduğunu gösteren bir bilgi yoktur. Bu yüzden anonim bir kaydı senin adına bulup silemeyiz. Anonim kayıt yalnızca oyun ilerlemesini içerir; adını, e-postanı veya başka bir kişisel bilgini içermez.</p>
+<p>Talebin {DAYS['tr']} içinde yerine getirilir ve sana e-postayla bilgi verilir.</p>
+<h2>Silinen veriler</h2>
+<ul>
+<li>Unity Authentication'daki oyuncu hesabın (anonim oyuncu kimliği, varsa kullanıcı adı ve şifre),</li>
+<li>Unity Cloud Save'deki oyun kaydın (para, seviye, salonlar, görevler, başarımlar).</li>
+</ul>
+<h2>Silinmeyen veya bizim silemediğimiz veriler</h2>
+<ul>
+<li><strong>Cihazındaki kayıt:</strong> uygulamayı kaldırarak ya da uygulama verilerini temizleyerek sen silersin.</li>
+<li><strong>Satın alma kayıtları:</strong> Google Play ve Apple'da tutulur, ilgili mağazanın kurallarına tabidir.</li>
+<li><strong>Reklam verileri:</strong> reklam ağlarında tutulur; cihazının reklam ayarlarını ve <a href="https://unity.com/legal/privacy-policy">Unity'nin gizlilik politikasındaki</a> talep yollarını kullanabilirsin.</li>
+</ul>
+<p class="meta">Ayrıntılar: <a href="../privacy/">gizlilik politikası</a>.</p>
+</article>"""
+        return page("tr", "delete/", "Hesap ve veri silme", b, f"{SHORT} hesap ve veri silme talebi")
+    mail = f"mailto:{EMAIL}?subject=Snip%20%26%20Spa%20data%20deletion%20request"
+    b = f"""<article class="wrap doc">
+<h1>Account and data deletion</h1>
+<p>This page explains how to delete your account and data in <strong>{NAME}</strong>, developed by {DEV}.</p>
+<h2>1. In the game (fastest)</h2>
+<ol>
+<li>Open the game and go to <strong>SETTINGS</strong>.</li>
+<li>Open <strong>CLOUD SAVE</strong>.</li>
+<li>Tap <strong>DELETE ACCOUNT</strong> and confirm.</li>
+</ol>
+<p>The DELETE ACCOUNT button appears once you have set a username with <strong>PROTECT MY SAVE</strong> on the same screen.</p>
+<p>Your account and cloud save are deleted immediately and permanently.</p>
+<h2>2. If you have uninstalled the game: by email</h2>
+<p>Send an email with the subject "Data deletion request" to <a href="{mail}">{EMAIL}</a>, including:</p>
+<ul>
+<li>the <strong>username</strong> you set with <strong>PROTECT MY SAVE</strong>,</li>
+<li>the platform you played on (Android, iPhone, iPad).</li>
+</ul>
+<p>If you never set a username, your account is anonymous and we have no information that links a save to you. This means we cannot find and delete an anonymous save on your behalf. An anonymous save contains only game progress, not your name, email or any other personal information.</p>
+<p>Your request will be completed within {DAYS['en']} and we will confirm by email.</p>
+<h2>Data that is deleted</h2>
+<ul>
+<li>Your player account in Unity Authentication (anonymous player ID, plus username and password if set),</li>
+<li>Your game save in Unity Cloud Save (money, level, salons, quests, achievements).</li>
+</ul>
+<h2>Data that is not deleted, or that we cannot delete</h2>
+<ul>
+<li><strong>The save on your device:</strong> you delete it by uninstalling the app or clearing its data.</li>
+<li><strong>Purchase records:</strong> kept by Google Play and Apple under their own rules.</li>
+<li><strong>Advertising data:</strong> held by ad networks; use your device's ad settings and the request options in <a href="https://unity.com/legal/privacy-policy">Unity's privacy policy</a>.</li>
+</ul>
+<p class="meta">Details: <a href="../privacy/">privacy policy</a>.</p>
+</article>"""
+    return page("en", "delete/", "Account and data deletion", b, f"{SHORT} account and data deletion request")
+
+for lang in ("en", "tr"):
+    write(lang, "", studio(lang))
+    write(lang, "snip-and-spa", home(lang))
+    write(lang, "snip-and-spa/privacy", privacy(lang))
+    write(lang, "snip-and-spa/support", support(lang))
+    write(lang, "snip-and-spa/delete", delete(lang))
+with open(os.path.join(OUT, "CNAME"), "w") as f: f.write("usluverse.com\n")
+open(os.path.join(OUT, ".nojekyll"), "w").close()
+print("ok")
