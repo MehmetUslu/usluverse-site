@@ -9,7 +9,7 @@ SHORT = "Snip &amp; Spa"
 DEV = "Usluverse"
 GAME = "snip-and-spa/"
 DAYS = {"en": "30 days", "tr": "30 gün"}
-UPDATED = {"en": "December 15, 2026", "tr": "15 Aralık 2026"}
+UPDATED = {"en": "December 17, 2026", "tr": "17 Aralık 2026"}
 
 def todo(t):
     return f'<mark class="todo">[{t}]</mark>'
@@ -233,8 +233,8 @@ def privacy(lang):
 </ul>
 
 <h2>Reklamlar</h2>
-<p>Oyun, reklam göstermek için Unity LevelPlay reklam uyumlulaştırma hizmetini ve Unity Ads reklam ağını kullanır. Ödüllü reklamlar yalnızca siz izlemeyi seçtiğinizde gösterilir; ara reklamlar seyrek gösterilir ve herhangi bir satın alım yaptığınızda kapanır.</p>
-<p>LevelPlay ve reklam ağları reklam sunmak, ölçmek ve dolandırıcılığı önlemek için cihazınızın reklam kimliği (Android), IP adresi (kaba konum), cihaz modeli, işletim sistemi, dil, reklam etkileşimleri ve tanı bilgileri gibi verileri toplayabilir. Bu verilerin işlenmesi ilgili şirketlerin kendi politikalarına tabidir:</p>
+<p>Oyun, reklam göstermek için Unity LevelPlay reklam uyumlulaştırma hizmetini ve Unity Ads ile ironSource Ads reklam ağlarını kullanır. Ödüllü reklamlar yalnızca siz izlemeyi seçtiğinizde gösterilir; ara reklamlar seyrek gösterilir ve herhangi bir satın alım yaptığınızda kapanır.</p>
+<p>LevelPlay ve reklam ağları reklam sunmak, ölçmek ve dolandırıcılığı önlemek için cihazınızın reklam kimliği (Android'de; iPhone'da yalnızca izin verirseniz IDFA), IP adresi (kaba konum), cihaz modeli, işletim sistemi, dil, reklam etkileşimleri ve tanı bilgileri gibi verileri toplayabilir. Bu verilerin işlenmesi ilgili şirketlerin kendi politikalarına tabidir:</p>
 <ul>
 <li>Unity: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></li>
 <li>Google: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
@@ -242,7 +242,7 @@ def privacy(lang):
 </ul>
 <p><strong>Reklam tercihi:</strong> Oyun, eğitim bittiğinde reklamların ilgi alanlarınıza göre kişiselleştirilip kişiselleştirilmeyeceğini sorar. Karar verene kadar reklamlar kişiselleştirilmez. Kararınızı istediğiniz zaman oyunda AYARLAR &gt; REKLAM TERCİHLERİ bölümünden değiştirebilirsiniz.</p>
 <p>Android: reklam kişiselleştirmesini cihazınızın Ayarlar &gt; Google &gt; Reklamlar bölümünden kapatabilir veya reklam kimliğinizi silebilirsiniz.</p>
-<p>iPhone/iPad: Oyun, uygulamalar arası izleme izni (App Tracking Transparency) <strong>istemez</strong>; reklam kimliğiniz (IDFA) okunmaz.</p>
+<p>iPhone/iPad: Reklam tercihinde kişiselleştirmeye izin verdiyseniz, oyun bir süre oynadıktan sonra iPhone'un uygulamalar arası izleme izni (App Tracking Transparency) penceresini bir kez gösterir. İzin verirseniz reklam kimliğiniz (IDFA) reklam ortaklarıyla ilgili reklam göstermek ve reklamları ölçmek için paylaşılır. İzin vermezseniz IDFA okunmaz ve oyunun hiçbir özelliği kapanmaz. Kararınızı iPhone Ayarlar &gt; Gizlilik ve Güvenlik &gt; İzleme bölümünden değiştirebilirsiniz.</p>
 
 <h2>ABD'de yaşayanlar için: kişisel bilgilerin satılması veya paylaşılması</h2>
 <p>Bazı ABD eyaletlerinin yasaları (ör. Kaliforniya CCPA/CPRA), reklam ortaklarıyla yapılan veri paylaşımını "satma" veya "çapraz bağlamlı davranışsal reklam için paylaşma" sayabilir. Yukarıda anılan reklam verileri (cihaz kimliği, kaba konum, reklam etkileşimleri, satın alma bilgisi) reklam sunmak için Unity'ye ve reklam ağlarına iletilir.</p>
@@ -293,8 +293,8 @@ def privacy(lang):
 </ul>
 
 <h2>Advertising</h2>
-<p>The game uses the Unity LevelPlay ad mediation service and the Unity Ads ad network to show ads. Rewarded ads are shown only when you choose to watch them; interstitial ads are shown rarely and are turned off once you make any purchase.</p>
-<p>LevelPlay and ad networks may collect data such as your device's advertising ID (Android), IP address (coarse location), device model, operating system, language, ad interactions and diagnostic information to serve and measure ads and to prevent fraud. This processing is governed by those companies' own policies:</p>
+<p>The game uses the Unity LevelPlay ad mediation service and the Unity Ads and ironSource Ads ad networks to show ads. Rewarded ads are shown only when you choose to watch them; interstitial ads are shown rarely and are turned off once you make any purchase.</p>
+<p>LevelPlay and ad networks may collect data such as your device's advertising ID (on Android; on iPhone the IDFA, only if you allow tracking), IP address (coarse location), device model, operating system, language, ad interactions and diagnostic information to serve and measure ads and to prevent fraud. This processing is governed by those companies' own policies:</p>
 <ul>
 <li>Unity: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></li>
 <li>Google: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
@@ -302,7 +302,7 @@ def privacy(lang):
 </ul>
 <p><strong>Ad preference:</strong> When the tutorial ends, the game asks whether ads may be personalized to your interests. Until you decide, ads are not personalized. You can change your choice at any time in the game under SETTINGS &gt; AD PREFERENCES.</p>
 <p>Android: you can turn off ad personalization or delete your advertising ID in your device's Settings &gt; Google &gt; Ads.</p>
-<p>iPhone/iPad: the game does <strong>not</strong> request App Tracking Transparency permission, and your advertising identifier (IDFA) is not read.</p>
+<p>iPhone/iPad: If you allowed personalized ads in your ad preference, after you have played for a while the game shows the iPhone App Tracking Transparency prompt once. If you allow it, your advertising identifier (IDFA) is shared with advertising partners to show relevant ads and measure them. If you don't, the IDFA is not read and no game feature is turned off. You can change your choice in iPhone Settings &gt; Privacy &amp; Security &gt; Tracking.</p>
 
 <h2>For US residents: sale or sharing of personal information</h2>
 <p>Laws in some US states (e.g. California's CCPA/CPRA) may treat data sharing with advertising partners as a "sale" or as "sharing for cross-context behavioral advertising". The advertising data described above (device identifier, coarse location, ad interactions, purchase information) is sent to Unity and ad networks to serve ads.</p>
