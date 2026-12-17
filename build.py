@@ -17,60 +17,88 @@ def todo(t):
 def LOGO(root, cls='logo'):
     return f'<img class="{cls}" src="{root}assets/usluverse-mark.svg" alt="" width="1404" height="1500">'
 
+ICON = {
+ "scissors": '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M8.2 15 19 3M15.8 15 5 3"/></g></svg>',
+ "star": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+ "moon": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z"/></svg>',
+ "feather": '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C11 4 6 9 6 18"/><path d="M6 18l-2 2M10 14h6"/><path d="M20 4c0 7-4 12-10 13"/></g></svg>',
+}
+
+SALONS = {
+ "en": [("Neighborhood Barber", "Your first shop. Start small, dream big."),
+        ("Downtown Salon", "Grow with facials and manicures."),
+        ("Mall Beauty Studio", "Eight rooms, full service, hundreds of customers."),
+        ("Luxury Hotel Spa", "Distinguished guests, distinguished prices."),
+        ("Paris Atelier", "On the way to the world's most famous salon."),
+        ("Milan Fashion House", "You do the hair for the runway."),
+        ("Dubai Palace Salon", "Gold-plated chairs for very important guests."),
+        ("Hollywood Star Studio", "You give the final touch before the red carpet.")],
+ "tr": [("Mahalle Berberi", "İlk dükkânın. Küçük başla, büyük hayal et."),
+        ("Şehir Merkezi Salonu", "Cilt bakımı ve manikür ile büyü."),
+        ("AVM Güzellik Stüdyosu", "Sekiz oda, tam hizmet, yüzlerce müşteri."),
+        ("Lüks Otel Spa", "Seçkin misafirler, seçkin fiyatlar."),
+        ("Paris Atölyesi", "Dünyanın en ünlü salonu olma yolunda."),
+        ("Milano Moda Evi", "Podyumun saçını sen yaparsın."),
+        ("Dubai Saray Salonu", "Altın kaplama koltuklar, çok özel misafirler."),
+        ("Hollywood Yıldız Stüdyosu", "Kırmızı halıdan önce son dokunuş sende.")],
+}
+
 T = {
  "en": {
-  "gnav": [("", "Snip &amp; Spa"), ("privacy/", "Privacy"), ("support/", "Support"), ("delete/", "Delete data")],
-  "snav": [("", "Home"), ("#games", "Games"), ("#contact", "Contact")],
-  "other": "Türkçe",
+  "gnav": [("", "The game"), ("privacy/", "Privacy"), ("support/", "Support"), ("delete/", "Delete data")],
+  "snav": [("", "Games"), ("#contact", "Contact")],
+  "other": "TR",
   "tag": "Start with one barber chair. Build a beauty empire.",
-  "lead": "Cut hair, run the spa, hire staff and open eight salons, from a corner barber shop to a luxury mall studio. A cozy tycoon game for phones and tablets.",
+  "lead": "Walk the floor, cut hair, clean the rooms, hire staff and keep the queue happy. Then save up and open your next salon.",
   "soon": "Coming soon to the App Store and Google Play",
   "feat": [
-   ("Barber, hair and spa in one game", "Haircuts, coloring, nails and spa care. Each salon adds new services and new customers."),
-   ("Eight salons to unlock", "Grow from a neighborhood barber to a glamorous mall studio, each with its own look."),
-   ("Earn while you're away", "Your staff keep working while you're offline, and the till is waiting when you come back."),
-   ("Small and light", "A small download that runs smoothly on most phones and tablets."),
+   ("scissors", "Barber, hair and spa", "Haircuts, coloring, nails and spa care, all under one roof."),
+   ("star", "Eight salons", "From a corner barber shop to a Hollywood star studio."),
+   ("moon", "Earns while you sleep", "Your staff keep working while you're away. The till is waiting when you come back."),
+   ("feather", "Tiny download", "Quick to download, runs smoothly on most phones and tablets."),
   ],
-  "alt1": "Gameplay: a busy beauty studio with customers and staff",
-  "alt2": "Gameplay: the first neighborhood barber shop",
+  "salons_h": "Your road to the red carpet",
+  "shots_h": "A peek inside",
+  "alt1": "A busy beauty studio with customers and staff",
+  "alt2": "The first neighborhood barber shop",
+  "alt3": "Upgrading a room",
   "foot_contact": "Contact",
-  "s_kicker": "Technology &amp; Innovation",
-  "s_tag": "Building Beyond Ideas.",
-  "s_lead": "Usluverse is an independent studio making games, software and AI products.",
-  "s_games": "Usluverse Games",
-  "s_games_lead": "Mobile and PC games.",
-  "s_game_cta": "See the game",
-  "s_contact": "Contact",
-  "s_contact_lead": "For business, press or player support, write to us:",
-  "s_game_desc": "A cozy salon tycoon: barber, hair and spa in one game. Coming soon to iPhone, iPad and Android.",
-  "s_desc": "Usluverse: technology and innovation studio. Games, software and AI products.",
+  "s_hi": "Hi, we're Usluverse.",
+  "s_lead": "A small independent studio making cozy games for phones. Here's what we're working on right now:",
+  "s_game_cta": "Take a look",
+  "s_game_desc": "Run your own salon, from one barber chair to eight salons around the world. Barber, hair and spa in one game.",
+  "s_soon": "Coming soon",
+  "s_contact": "Say hello",
+  "s_contact_lead": "Questions, ideas, press or business: we read everything.",
+  "s_desc": "Usluverse is a small independent game studio. Our first game is Snip & Spa: Salon Tycoon.",
  },
  "tr": {
-  "gnav": [("", "Snip &amp; Spa"), ("privacy/", "Gizlilik"), ("support/", "Destek"), ("delete/", "Veri silme")],
-  "snav": [("", "Ana sayfa"), ("#games", "Oyunlar"), ("#contact", "İletişim")],
-  "other": "English",
+  "gnav": [("", "Oyun"), ("privacy/", "Gizlilik"), ("support/", "Destek"), ("delete/", "Veri silme")],
+  "snav": [("", "Oyunlar"), ("#contact", "İletişim")],
+  "other": "EN",
   "tag": "Tek bir berber koltuğuyla başla, kendi güzellik imparatorluğunu kur.",
-  "lead": "Saç kes, spayı yönet, personel al ve mahalle berberinden lüks AVM stüdyosuna kadar sekiz salon aç. Telefon ve tablet için keyifli bir işletme oyunu.",
+  "lead": "Salonda dolaş, saç kes, odaları temizle, personel al, sıradaki müşterileri mutlu et. Sonra biriktir ve yeni salonunu aç.",
   "soon": "Yakında App Store ve Google Play'de",
   "feat": [
-   ("Berber, kuaför ve spa tek oyunda", "Saç kesimi, boya, manikür ve spa bakımı. Her salon yeni hizmetler ve yeni müşteriler getirir."),
-   ("Açılacak sekiz salon", "Mahalle berberinden göz alıcı bir AVM stüdyosuna büyü, her salonun kendi tarzı var."),
-   ("Sen yokken de kazan", "Çevrimdışıyken personelin çalışmaya devam eder, döndüğünde kasa seni bekler."),
-   ("Küçük ve hafif", "Küçük indirme boyutu, çoğu telefon ve tablette akıcı çalışır."),
+   ("scissors", "Berber, kuaför ve spa", "Saç kesimi, boya, manikür ve spa bakımı, hepsi tek çatı altında."),
+   ("star", "Sekiz salon", "Mahalle berberinden Hollywood yıldız stüdyosuna."),
+   ("moon", "Sen uyurken de kazanır", "Sen yokken personelin çalışmaya devam eder, döndüğünde kasa seni bekler."),
+   ("feather", "Minicik indirme", "Hızlıca iner, çoğu telefon ve tablette akıcı çalışır."),
   ],
-  "alt1": "Oyun içi: müşteri ve personelle dolu bir güzellik stüdyosu",
-  "alt2": "Oyun içi: ilk mahalle berberi",
+  "salons_h": "Kırmızı halıya giden yol",
+  "shots_h": "İçeriden kareler",
+  "alt1": "Müşteri ve personelle dolu bir güzellik stüdyosu",
+  "alt2": "İlk mahalle berberi",
+  "alt3": "Bir odayı yükseltmek",
   "foot_contact": "İletişim",
-  "s_kicker": "Teknoloji &amp; İnovasyon",
-  "s_tag": "Building Beyond Ideas.",
-  "s_lead": "Usluverse; oyun, yazılım ve yapay zekâ ürünleri geliştiren bağımsız bir stüdyo.",
-  "s_games": "Usluverse Games",
-  "s_games_lead": "Mobil ve PC oyunları.",
-  "s_game_cta": "Oyunu incele",
-  "s_contact": "İletişim",
-  "s_contact_lead": "İş birliği, basın veya oyuncu desteği için bize yaz:",
-  "s_game_desc": "Keyifli bir salon işletme oyunu: berber, kuaför ve spa tek oyunda. Yakında iPhone, iPad ve Android'de.",
-  "s_desc": "Usluverse: teknoloji ve inovasyon stüdyosu. Oyunlar, yazılım ve yapay zekâ ürünleri.",
+  "s_hi": "Merhaba, biz Usluverse.",
+  "s_lead": "Telefonlar için keyifli oyunlar yapan küçük, bağımsız bir stüdyoyuz. Şu an üzerinde çalıştığımız oyun:",
+  "s_game_cta": "Oyuna göz at",
+  "s_game_desc": "Kendi salonunu yönet: tek bir berber koltuğundan dünyanın dört bir yanındaki sekiz salona. Berber, kuaför ve spa tek oyunda.",
+  "s_soon": "Yakında",
+  "s_contact": "Selam ver",
+  "s_contact_lead": "Soru, fikir, basın ya da iş birliği: her mesajı okuyoruz.",
+  "s_desc": "Usluverse küçük, bağımsız bir oyun stüdyosu. İlk oyunumuz Snip & Spa: Salon Tycoon.",
  },
 }
 
@@ -87,12 +115,14 @@ def page(lang, path, title, body, desc, game=True):
         nav = "".join(f'<a href="{base}{h}"{" aria-current=page" if h == path else ""}>{l}</a>' for h, l in t["gnav"])
         foot_links = " · ".join(f'<a href="{base}{h}">{l}</a>' for h, l in t["gnav"][1:])
         full_title = f"{title} · {SHORT}" if path else NAME
-        sub = f'<span class="sub">Games</span>'
+        brand = f'<a class="brand" href="{base}"><span class="game-logo">Snip<b>&amp;</b>Spa</span></a>'
+        cls = "game" + (" home" if path == "" else " docpage")
     else:
         nav = "".join(f'<a href="{langroot}{h}"{" aria-current=page" if h == "" else ""}>{l}</a>' for h, l in t["snav"])
-        foot_links = " · ".join(f'<a href="{langroot}{GAME}{h}">{SHORT} {l}</a>' for h, l in t["gnav"][1:2])
+        foot_links = f'<a href="{langroot}{GAME}privacy/">{SHORT}: {t["gnav"][1][1]}</a>'
         full_title = title
-        sub = ""
+        brand = f'<a class="brand" href="{langroot}">{LOGO(root)}<span>USLUVERSE</span></a>'
+        cls = "studio"
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -100,23 +130,23 @@ def page(lang, path, title, body, desc, game=True):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full_title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#0B1E3C">
+<meta name="theme-color" content="{'#1b2a5a' if game else '#050B24'}">
 <link rel="alternate" hreflang="{alt_lang}" href="{other}">
-<link rel="preload" href="{root}assets/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}assets/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/style.css">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
 </head>
-<body class="{'game' if game else 'studio'}">
+<body class="{cls}">
 <header class="top"><div class="wrap">
-<a class="brand" href="{langroot}">{LOGO(root)}<span>USLUVERSE</span>{sub}</a>
+{brand}
 <nav>{nav}<a class="lang" href="{other}" hreflang="{alt_lang}" lang="{alt_lang}">{t['other']}</a></nav>
 </div></header>
 <main>
 {body}
 </main>
 <footer><div class="wrap">
-<p>© 2026 {DEV} · {t['foot_contact']}: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<p>{"" if not game else f'<a class="made" href="{langroot}">{LOGO(root)} Usluverse Games</a><br>'}© 2026 {DEV} · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 <p>{foot_links}</p>
 </div></footer>
 </body>
@@ -126,47 +156,51 @@ def page(lang, path, title, body, desc, game=True):
 def studio(lang):
     t = T[lang]
     root = "../" if lang == "tr" else ""
-    langroot = "" 
-    body = f"""<section class="s-hero"><div class="wrap">
-{LOGO(root, 'logo big')}
-<h1>USLUVERSE</h1>
-<p class="kicker">{t['s_kicker']}</p>
-<p class="s-tag">{t['s_tag']}</p>
-<p class="lead">{t['s_lead']}</p>
-</div></section>
-<section class="wrap" id="games">
-<h2 class="sec">{t['s_games']}</h2>
-<p class="muted">{t['s_games_lead']}</p>
-<a class="game-card" href="{GAME}">
-<img src="{root}assets/shot-salon.jpg" alt="{t['alt1']}" width="540" height="1173" loading="lazy">
-<div><h3>{NAME}</h3><p>{t['s_game_desc']}</p><span class="btn">{t['s_game_cta']} →</span></div>
+    body = f"""<section class="wrap s-intro">
+<h1>{t['s_hi']}</h1>
+<p>{t['s_lead']}</p>
+</section>
+<section class="wrap">
+<a class="s-game" href="{GAME}">
+<div class="s-art"><img src="{root}assets/shot-salon.jpg" alt="{t['alt1']}" width="540" height="1173"><img src="{root}assets/shot-start.jpg" alt="{t['alt2']}" width="540" height="1174"></div>
+<div class="s-copy"><span class="pill">{t['s_soon']}</span><h2><span class="game-logo big">Snip<b>&amp;</b>Spa</span><small>Salon Tycoon</small></h2><p>{t['s_game_desc']}</p><span class="gold-btn">{t['s_game_cta']}</span></div>
 </a>
 </section>
-<section class="wrap" id="contact">
-<h2 class="sec">{t['s_contact']}</h2>
-<p>{t['s_contact_lead']} <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<section class="wrap s-contact" id="contact">
+<h2>{t['s_contact']}</h2>
+<p>{t['s_contact_lead']}<br><a href="mailto:{EMAIL}">{EMAIL}</a></p>
 </section>
 """
-    return page(lang, "", "Usluverse · Building Beyond Ideas", body, t["s_desc"], game=False)
+    return page(lang, "", "Usluverse · Games", body, t["s_desc"], game=False)
 
 def home(lang):
     t = T[lang]
     root = "../../" if lang == "tr" else "../"
-    feats = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in t["feat"])
+    feats = "".join(f'<li><span class="ico">{ICON[i]}</span><h3>{a}</h3><p>{b}</p></li>' for i, a, b in t["feat"])
+    salons = "".join(f'<li><span class="num">{n}</span><div><h3>{a}</h3><p>{b}</p></div></li>' for n, (a, b) in enumerate(SALONS[lang], 1))
     body = f"""<section class="hero"><div class="wrap hero-grid">
-<div>
-<p class="kicker">Usluverse Games</p>
-<h1>{NAME}</h1>
+<div class="hero-copy">
+<h1><span class="game-logo huge">Snip<b>&amp;</b>Spa</span><span class="sub">Salon Tycoon</span></h1>
 <p class="tag">{t['tag']}</p>
 <p class="lead">{t['lead']}</p>
-<p class="badge">{t['soon']}</p>
+<p class="gold-btn static">{t['soon']}</p>
 </div>
-<div class="shots">
-<img src="{root}assets/shot-start.jpg" alt="{t['alt2']}" width="540" height="1174" loading="lazy">
-<img src="{root}assets/shot-salon.jpg" alt="{t['alt1']}" width="540" height="1173">
-</div>
+<div class="phone"><img src="{root}assets/shot-salon.jpg" alt="{t['alt1']}" width="540" height="1173"></div>
 </div></section>
+<div class="floor" aria-hidden="true"></div>
 <section class="wrap"><ul class="features">{feats}</ul></section>
+<section class="salons"><div class="wrap">
+<h2>{t['salons_h']}</h2>
+<ol class="road">{salons}</ol>
+</div></section>
+<section class="wrap shots">
+<h2>{t['shots_h']}</h2>
+<div class="shot-row">
+<img src="{root}assets/shot-start.jpg" alt="{t['alt2']}" width="540" height="1174" loading="lazy">
+<img src="{root}assets/shot-salon.jpg" alt="{t['alt1']}" width="540" height="1173" loading="lazy">
+<img src="{root}assets/shot-upgrade.jpg" alt="{t['alt3']}" width="540" height="1170" loading="lazy">
+</div>
+</section>
 """
     return page(lang, "", NAME, body, t["tag"])
 
