@@ -10,8 +10,8 @@ a{color:var(--cyan)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;color:var(--white);text-decoration:none;font-weight:700;letter-spacing:.06em}
 .brand .sub{font-weight:500;color:var(--muted);letter-spacing:.02em;border-left:1px solid var(--line);padding-left:10px}
-.logo{width:30px;height:auto}
-.logo.big{width:120px;height:auto;filter:drop-shadow(0 10px 40px #8a3ffc66)}
+.logo{width:38px;height:auto}
+.logo.big{width:160px;height:auto;filter:drop-shadow(0 10px 40px #8a3ffc66)}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:.92rem;font-weight:500}
 nav a{color:#d8ddf2;text-decoration:none;padding:4px 0}
 nav a:hover{color:#fff}

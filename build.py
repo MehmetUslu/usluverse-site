@@ -15,7 +15,7 @@ def todo(t):
     return f'<mark class="todo">[{t}]</mark>'
 
 def LOGO(root, cls='logo'):
-    return f'<img class="{cls}" src="{root}assets/usluverse-mark.svg" alt="" width="720" height="735">'
+    return f'<img class="{cls}" src="{root}assets/usluverse-mark.svg" alt="" width="1404" height="1500">'
 
 T = {
  "en": {
@@ -418,6 +418,4 @@ for lang in ("en", "tr"):
     write(lang, "snip-and-spa/privacy", privacy(lang))
     write(lang, "snip-and-spa/support", support(lang))
     write(lang, "snip-and-spa/delete", delete(lang))
-with open(os.path.join(OUT, "CNAME"), "w") as f: f.write("usluverse.com\n")
-open(os.path.join(OUT, ".nojekyll"), "w").close()
 print("ok")
