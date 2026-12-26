@@ -149,6 +149,10 @@ def page(lang, path, title, body, desc, game=True):
 <p>{"" if not game else f'<a class="made" href="{langroot}">{LOGO(root)} Usluverse Games</a><br>'}© 2026 {DEV} · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 <p>{foot_links}</p>
 </div></footer>
+<script>
+  window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
 """
