@@ -98,3 +98,14 @@ footer p{margin:4px 0}
 .s-game{grid-template-columns:1fr}.s-art{height:300px}
 .shot-row img{width:31%}.shot-row img:nth-child(2){transform:none}
 }
+/* ===== Penguin Rush (icy theme; scoped to .pr so Snip & Spa is unchanged) ===== */
+.pr{--navy:#0f3d6e;--navy2:#165089;--gold:#ffc93c;--gold2:#e9a514;--pink:#9fdcff;--pink2:#dcf2ff;--cream:#f1f9ff;--ink:#0f3d6e}
+body.pr a{color:#1366b3}
+body.pr .top a,body.pr footer a{color:#fff}
+.pr .salons{background:#e3f4ff}
+.pr .road li{box-shadow:0 4px 0 #b9e2fb}
+.pr .road p{color:#3f5f80}
+.pr .phone img,.pr .s-art img{border-color:#0a2a4d}
+.pr .game-logo.huge{text-shadow:0 5px 0 #0a2a4d}
+.s-game.pr{margin-top:28px}
+.s-game.pr .s-copy h2 small{color:var(--pink)}

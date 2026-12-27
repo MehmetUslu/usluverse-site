@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the static usluverse.com site: studio home + Snip & Spa pages (EN at root, TR under /tr/)."""
+"""Generates the static usluverse.com site: studio home + game pages (Snip & Spa, Penguin Rush) (EN at root, TR under /tr/)."""
 import os, sys
 
 OUT = sys.argv[1]
@@ -64,13 +64,13 @@ T = {
   "alt3": "Upgrading a room",
   "foot_contact": "Contact",
   "s_hi": "Hi, we're Usluverse.",
-  "s_lead": "A small independent studio making cozy games for phones. Here's what we're working on right now:",
+  "s_lead": "A small independent studio making cozy games for phones. These are the games we're working on right now:",
   "s_game_cta": "Take a look",
   "s_game_desc": "Run your own salon, from one barber chair to eight salons around the world. Barber, hair and spa in one game.",
   "s_soon": "Coming soon",
   "s_contact": "Say hello",
   "s_contact_lead": "Questions, ideas, press or business: we read everything.",
-  "s_desc": "Usluverse is a small independent game studio. Our first game is Snip & Spa: Salon Tycoon.",
+  "s_desc": "Usluverse is a small independent game studio. Our games are Snip & Spa: Salon Tycoon and Penguin Rush.",
  },
  "tr": {
   "gnav": [("", "Oyun"), ("privacy/", "Gizlilik"), ("support/", "Destek"), ("delete/", "Veri silme")],
@@ -92,34 +92,41 @@ T = {
   "alt3": "Bir odayı yükseltmek",
   "foot_contact": "İletişim",
   "s_hi": "Merhaba, biz Usluverse.",
-  "s_lead": "Telefonlar için keyifli oyunlar yapan küçük, bağımsız bir stüdyoyuz. Şu an üzerinde çalıştığımız oyun:",
+  "s_lead": "Telefonlar için keyifli oyunlar yapan küçük, bağımsız bir stüdyoyuz. Şu an üzerinde çalıştığımız oyunlar:",
   "s_game_cta": "Oyuna göz at",
   "s_game_desc": "Kendi salonunu yönet: tek bir berber koltuğundan dünyanın dört bir yanındaki sekiz salona. Berber, kuaför ve spa tek oyunda.",
   "s_soon": "Yakında",
   "s_contact": "Selam ver",
   "s_contact_lead": "Soru, fikir, basın ya da iş birliği: her mesajı okuyoruz.",
-  "s_desc": "Usluverse küçük, bağımsız bir oyun stüdyosu. İlk oyunumuz Snip & Spa: Salon Tycoon.",
+  "s_desc": "Usluverse küçük, bağımsız bir oyun stüdyosu. Oyunlarımız: Snip & Spa: Salon Tycoon ve Penguin Rush.",
  },
 }
 
-def page(lang, path, title, body, desc, game=True):
+# Per-game page chrome. Snip & Spa's values reproduce its pages exactly as before the second game was added.
+SNIP = {"slug": GAME, "short": SHORT, "name": NAME, "logo": "Snip<b>&amp;</b>Spa", "cls": "", "theme": "#1b2a5a"}
+PR = {"slug": "penguin-rush/", "short": "Penguin Rush", "name": "Penguin Rush", "logo": "Penguin<b>Rush!</b>",
+      "cls": " pr", "theme": "#0f3d6e"}
+GAMES = [SNIP, PR]
+
+def page(lang, path, title, body, desc, game=True, g=None):
     t = T[lang]
-    full = (GAME if game else "") + path
+    g = g or SNIP
+    full = (g["slug"] if game else "") + path
     depth = full.count("/") + (1 if lang == "tr" else 0)
     root = "../" * depth
     langroot = root + ("tr/" if lang == "tr" else "")
     other = root + ("" if lang == "tr" else "tr/") + full
     alt_lang = "tr" if lang == "en" else "en"
     if game:
-        base = langroot + GAME
+        base = langroot + g["slug"]
         nav = "".join(f'<a href="{base}{h}"{" aria-current=page" if h == path else ""}>{l}</a>' for h, l in t["gnav"])
         foot_links = " · ".join(f'<a href="{base}{h}">{l}</a>' for h, l in t["gnav"][1:])
-        full_title = f"{title} · {SHORT}" if path else NAME
-        brand = f'<a class="brand" href="{base}"><span class="game-logo">Snip<b>&amp;</b>Spa</span></a>'
-        cls = "game" + (" home" if path == "" else " docpage")
+        full_title = f"{title} · {g['short']}" if path else g["name"]
+        brand = f'<a class="brand" href="{base}"><span class="game-logo">{g["logo"]}</span></a>'
+        cls = "game" + g["cls"] + (" home" if path == "" else " docpage")
     else:
         nav = "".join(f'<a href="{langroot}{h}"{" aria-current=page" if h == "" else ""}>{l}</a>' for h, l in t["snav"])
-        foot_links = f'<a href="{langroot}{GAME}privacy/">{SHORT}: {t["gnav"][1][1]}</a>'
+        foot_links = " · ".join(f'<a href="{langroot}{x["slug"]}privacy/">{x["short"]}: {t["gnav"][1][1]}</a>' for x in GAMES)
         full_title = title
         brand = f'<a class="brand" href="{langroot}">{LOGO(root)}<span>USLUVERSE</span></a>'
         cls = "studio"
@@ -130,7 +137,7 @@ def page(lang, path, title, body, desc, game=True):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full_title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="{'#1b2a5a' if game else '#050B24'}">
+<meta name="theme-color" content="{g['theme'] if game else '#050B24'}">
 <link rel="alternate" hreflang="{alt_lang}" href="{other}">
 <link rel="preload" href="{root}assets/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/style.css">
@@ -168,6 +175,10 @@ def studio(lang):
 <a class="s-game" href="{GAME}">
 <div class="s-art"><img src="{root}assets/shot-salon.jpg" alt="{t['alt1']}" width="540" height="1173"><img src="{root}assets/shot-start.jpg" alt="{t['alt2']}" width="540" height="1174"></div>
 <div class="s-copy"><span class="pill">{t['s_soon']}</span><h2><span class="game-logo big">Snip<b>&amp;</b>Spa</span><small>Salon Tycoon</small></h2><p>{t['s_game_desc']}</p><span class="gold-btn">{t['s_game_cta']}</span></div>
+</a>
+<a class="s-game pr" href="{PR['slug']}">
+<div class="s-art"><img src="{root}assets/pr-menu.jpg" alt="{P[lang]['alt_menu']}" width="540" height="1168"><img src="{root}assets/pr-race.jpg" alt="{P[lang]['alt_race']}" width="540" height="1168"></div>
+<div class="s-copy"><span class="pill">{t['s_soon']}</span><h2><span class="game-logo big">{PR['logo']}</span><small>{P[lang]['sub']}</small></h2><p>{P[lang]['s_desc']}</p><span class="gold-btn">{t['s_game_cta']}</span></div>
 </a>
 </section>
 <section class="wrap s-contact" id="contact">
@@ -450,10 +461,313 @@ def delete(lang):
 </article>"""
     return page("en", "delete/", "Account and data deletion", b, f"{SHORT} account and data deletion request")
 
+# ================= Penguin Rush =================
+PR_UPDATED = {"en": "December 27, 2026", "tr": "27 Aralık 2026"}
+
+PICON = {
+ "sled": '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h15a3 3 0 0 0 3-3"/><path d="M5 15v3M15 15v3M2 18h16"/><circle cx="10" cy="8" r="3"/></g></svg>',
+ "snow": '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2"/></g></svg>',
+ "star": ICON["star"],
+ "hat": '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16"/><path d="M6 17c0-6 3-11 7-11 2.5 0 4 2 4 5v6"/><circle cx="13" cy="4" r="1.6"/></g></svg>',
+}
+
+WORLDS = {
+ "en": [("Rainy City", "Wet streets, warm windows and neon signs at dusk."),
+        ("Autumn Farm", "Golden fields and red barns."),
+        ("Polar Night", "Purple-blue snow under the northern lights."),
+        ("Candy Land", "Pastel cream hills in pink and mint."),
+        ("Space Station", "Slide between the stars."),
+        ("Ice Temple", "Frozen halls and shining ice."),
+        ("Pirate Island", "Sand, waves and treasure chests."),
+        ("Sky Islands", "Tracks floating above the clouds."),
+        ("Robot City", "Metal towers and blinking lights.")],
+ "tr": [("Yağmurlu Şehir", "Alacakaranlıkta ıslak sokaklar, sıcak pencereler, neon tabelalar."),
+        ("Sonbahar Çiftliği", "Altın tarlalar ve kırmızı ambarlar."),
+        ("Kutup Gecesi", "Kuzey ışıkları altında mor-mavi kar."),
+        ("Şeker Diyarı", "Pembe ve nane renginde krema tepeleri."),
+        ("Uzay İstasyonu", "Yıldızların arasında kay."),
+        ("Buz Tapınağı", "Donmuş salonlar, parlayan buz."),
+        ("Korsan Adası", "Kum, dalga ve hazine sandıkları."),
+        ("Gökyüzü Adaları", "Bulutların üstünde süzülen pistler."),
+        ("Robot Şehri", "Metal kuleler ve yanıp sönen ışıklar.")],
+}
+
+P = {
+ "en": {
+  "sub": "Online sled race",
+  "s_desc": "A sled race for 2 to 4 players: quick online matches, private rooms with friends, or offline against bots.",
+  "tag": "Grab your sled. Race your friends down the ice.",
+  "lead": "Slide downhill with up to four players, jump ramps, collect fish and slow your rivals down with snowballs. Play online, with friends using a room code, or offline against bots.",
+  "feat": [
+   ("sled", "Up to 4 players", "Quick online match, or make a room and share the code with your friends."),
+   ("snow", "Snowballs and surprise boxes", "Throw snowballs, open surprise boxes and race for the golden sled."),
+   ("star", "Nine worlds", "From a rainy city to a space station. Nobody is knocked out: a fall lasts just 1.5 seconds."),
+   ("hat", "Dress your penguin", "Hats and costumes, just for looks. Nothing you wear makes you faster."),
+  ],
+  "worlds_h": "Nine worlds to race through",
+  "shots_h": "A peek inside",
+  "alt_menu": "Penguin Rush main menu with a penguin on its sled",
+  "alt_race": "A penguin sliding down an icy city street in the rain",
+  "alt_wardrobe": "The wardrobe with hats and costumes",
+ },
+ "tr": {
+  "sub": "Online kızak yarışı",
+  "s_desc": "2-4 kişilik kızak yarışı: hızlı online eşleşme, arkadaşlarınla özel oda ya da botlara karşı çevrimdışı.",
+  "tag": "Kızağını kap, arkadaşlarınla buzda yarış.",
+  "lead": "Dört oyuncuya kadar yokuş aşağı kay, rampalardan zıpla, balık topla, kar toplarıyla rakiplerini yavaşlat. Online oyna, oda koduyla arkadaşlarınla yarış ya da internetsiz botlara karşı oyna.",
+  "feat": [
+   ("sled", "4 oyuncuya kadar", "Hızlı online eşleş ya da oda kur, kodu arkadaşlarınla paylaş."),
+   ("snow", "Kar topu ve sürpriz kutular", "Kar topu at, sürpriz kutuları aç, altın kızak için yarış."),
+   ("star", "Dokuz dünya", "Yağmurlu şehirden uzay istasyonuna. Kimse elenmez: düşünce yalnız 1,5 saniye beklersin."),
+   ("hat", "Penguenini giydir", "Şapkalar ve kostümler yalnız görünüş içindir. Hiçbiri seni hızlandırmaz."),
+  ],
+  "worlds_h": "Yarışacağın dokuz dünya",
+  "shots_h": "İçeriden kareler",
+  "alt_menu": "Kızağının üstünde bir penguenle Penguin Rush ana menüsü",
+  "alt_race": "Yağmurda buzlu bir şehir caddesinden kayan penguen",
+  "alt_wardrobe": "Şapka ve kostümlerle gardırop",
+ },
+}
+
+def pr_home(lang):
+    t, p = T[lang], P[lang]
+    root = "../../" if lang == "tr" else "../"
+    feats = "".join(f'<li><span class="ico">{PICON[i]}</span><h3>{a}</h3><p>{b}</p></li>' for i, a, b in p["feat"])
+    worlds = "".join(f'<li><span class="num">{n}</span><div><h3>{a}</h3><p>{b}</p></div></li>' for n, (a, b) in enumerate(WORLDS[lang], 1))
+    body = f"""<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy">
+<h1><span class="game-logo huge">{PR['logo']}</span><span class="sub">{p['sub']}</span></h1>
+<p class="tag">{p['tag']}</p>
+<p class="lead">{p['lead']}</p>
+<p class="gold-btn static">{t['soon']}</p>
+</div>
+<div class="phone"><img src="{root}assets/pr-race.jpg" alt="{p['alt_race']}" width="540" height="1168"></div>
+</div></section>
+<div class="floor" aria-hidden="true"></div>
+<section class="wrap"><ul class="features">{feats}</ul></section>
+<section class="salons"><div class="wrap">
+<h2>{p['worlds_h']}</h2>
+<ol class="road">{worlds}</ol>
+</div></section>
+<section class="wrap shots">
+<h2>{p['shots_h']}</h2>
+<div class="shot-row">
+<img src="{root}assets/pr-menu.jpg" alt="{p['alt_menu']}" width="540" height="1168" loading="lazy">
+<img src="{root}assets/pr-race.jpg" alt="{p['alt_race']}" width="540" height="1168" loading="lazy">
+<img src="{root}assets/pr-wardrobe.jpg" alt="{p['alt_wardrobe']}" width="540" height="960" loading="lazy">
+</div>
+</section>
+"""
+    return page(lang, "", PR["name"], body, p["tag"], g=PR)
+
+def pr_privacy(lang):
+    n = PR["name"]
+    del_link = "../delete/"
+    if lang == "tr":
+        b = f"""<article class="wrap doc">
+<h1>Gizlilik Politikası</h1>
+<p class="meta">Son güncelleme: {PR_UPDATED['tr']}</p>
+<p><strong>Uygulama:</strong> {n}<br><strong>Geliştirici:</strong> {DEV}<br>
+<strong>İletişim:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a><br>
+<strong>Veri silme talebi (web):</strong> <a href="{del_link}">Veri silme sayfası</a></p>
+
+<h2>Kısaca</h2>
+<p>{n} adınızı, e-postanızı, telefon numaranızı, konumunuzu, rehberinizi veya fotoğraflarınızı istemez ve toplamaz. Oyunda reklam, analiz aracı, bildirim ve uygulama içi satın alma yoktur. Çevrimdışı oynarken oyun hiçbir oyun verisini cihazınızdan dışarı göndermez.</p>
+
+<h2>Cihazınızda kalan veriler</h2>
+<ul>
+<li><strong>Oyun ilerlemesi:</strong> balık, seviye, kıyafetler, kupalar, rekorlar ve görevler yalnızca cihazınızda saklanır.</li>
+<li><strong>Ayarlar:</strong> ses, kontrol yöntemi, grafik ve titreşim tercihleri yalnızca cihazınızda saklanır.</li>
+</ul>
+
+<h2>Online oynadığınızda</h2>
+<p>HIZLI OYNA veya ARKADAŞLARLA ile online yarıştığınızda oyun Unity Gaming Services hizmetlerini kullanır:</p>
+<ul>
+<li><strong>Anonim oyuncu kimliği:</strong> Unity <strong>Authentication</strong> size otomatik olarak anonim bir oyuncu kimliği verir. Sizden giriş, e-posta veya şifre istenmez.</li>
+<li><strong>Oda ve eşleşme:</strong> Unity <strong>Multiplayer Services</strong> oyuncuları aynı odada buluşturur. Oda bilgileri (oda kodu, oyuncu sayısı, oyun sürümü) yarış süresince tutulur ve oda kapanınca silinir.</li>
+<li><strong>Bağlantı:</strong> Telefonlar Unity <strong>Relay</strong> sunucuları üzerinden birbirine bağlanır. Diğer oyuncular IP adresinizi görmez. Yarış, odayı kuran oyuncunun telefonunda yürür; yarış sırasında penguenlerin konumu, hareketleri ve eşyaları gibi oyun bilgileri oyuncular arasında aktarılır.</li>
+<li><strong>Oyuncu adı:</strong> Seçtiğiniz oyuncu adı (3–12 karakter) yarıştaki diğer oyunculara lobide ve sonuç tablosunda gösterilir. Ad cihazınızda saklanır, yalnızca yarış sırasında yarıştaki oyunculara iletilir. Uygunsuz kelimeler süzülür. Gerçek adınızı kullanmamanızı öneririz.</li>
+<li>Unity bu hizmetleri çalıştırırken IP adresinizden kaba konum (en yakın sunucuyu seçmek için) ve tanı bilgisi işleyebilir.</li>
+</ul>
+<p>Oyunda sohbet, sesli konuşma veya oyuncular arası mesajlaşma yoktur.</p>
+
+<h2>Unity</h2>
+<p>Bu hizmetler Unity Technologies tarafından sağlanır. Unity oyun motoru ayrıca cihaz modeli ve işletim sistemi sürümü gibi anonim donanım istatistikleri toplayabilir. Ayrıntılar: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></p>
+
+<h2>Verilerin saklanması ve silinmesi</h2>
+<ul>
+<li><strong>Oyunun içinden:</strong> AYARLAR &gt; BİLGİ &gt; VERİLERİMİ SİL. Bu cihazdaki ilerlemeniz ve ayarlarınız silinir. Daha önce online oynadıysanız anonim oyuncu kimliğiniz de Unity'den silinir (bunun için internet gerekir).</li>
+<li><strong>Uygulamayı kaldırarak:</strong> cihazdaki kayıt silinir.</li>
+<li>Anonim oyuncu kimliği, siz silene kadar Unity'de saklanır. Oda bilgileri oda kapanınca silinir.</li>
+<li>Oyunu kaldırdıysanız <a href="{del_link}">veri silme sayfasına</a> bakın. Talepleri {DAYS['tr']} içinde yanıtlarız.</li>
+</ul>
+
+<h2>Çocuklar</h2>
+<p>Oyun 13 yaş ve üzeri genel kitleye yöneliktir. 13 yaşın altındaki çocuklardan bilerek kişisel veri toplamayız. Bir ebeveyn veya vasi olarak endişeniz varsa yukarıdaki adrese yazabilirsiniz.</p>
+
+<h2>Değişiklikler</h2>
+<p>Oyuna bulut kaydı, sıralama, reklam veya satın alma gibi yeni bir özellik eklenirse bu politika önce güncellenir ve yeni tarih yukarıya yazılır.</p>
+</article>"""
+        return page("tr", "privacy/", "Gizlilik Politikası", b, f"{n} gizlilik politikası", g=PR)
+    b = f"""<article class="wrap doc">
+<h1>Privacy Policy</h1>
+<p class="meta">Last updated: {PR_UPDATED['en']}</p>
+<p><strong>App:</strong> {n}<br><strong>Developer:</strong> {DEV}<br>
+<strong>Contact:</strong> <a href="mailto:{EMAIL}">{EMAIL}</a><br>
+<strong>Data deletion requests (web):</strong> <a href="{del_link}">Data deletion page</a></p>
+
+<h2>In short</h2>
+<p>{n} does not ask for or collect your name, email address, phone number, location, contacts or photos. The game has no ads, no analytics tools, no notifications and no in-app purchases. When you play offline, the game sends no game data off your device.</p>
+
+<h2>Data that stays on your device</h2>
+<ul>
+<li><strong>Game progress:</strong> fish, level, outfits, trophies, records and quests are stored only on your device.</li>
+<li><strong>Settings:</strong> sound, control method, graphics and vibration preferences are stored only on your device.</li>
+</ul>
+
+<h2>When you play online</h2>
+<p>When you race online with HIZLI OYNA (Quick Play) or ARKADAŞLARLA (With Friends), the game uses Unity Gaming Services:</p>
+<ul>
+<li><strong>Anonymous player ID:</strong> Unity <strong>Authentication</strong> automatically gives you an anonymous player ID. You are not asked to sign in or for an email or password.</li>
+<li><strong>Rooms and matchmaking:</strong> Unity <strong>Multiplayer Services</strong> brings players together in the same room. Room information (room code, number of players, game version) is kept while the race lasts and deleted when the room closes.</li>
+<li><strong>Connection:</strong> Phones connect to each other through Unity <strong>Relay</strong> servers. Other players do not see your IP address. The race runs on the phone of the player who created the room; during the race, game information such as the penguins' positions, movements and items is exchanged between players.</li>
+<li><strong>Player name:</strong> The player name you choose (3–12 characters) is shown to the other players in the race, in the lobby and on the results table. The name is stored on your device and sent only to the players in your race while it lasts. Inappropriate words are filtered. We recommend not using your real name.</li>
+<li>While running these services, Unity may process coarse location derived from your IP address (to pick the nearest server) and diagnostic information.</li>
+</ul>
+<p>The game has no chat, voice chat or messaging between players.</p>
+
+<h2>Unity</h2>
+<p>These services are provided by Unity Technologies. The Unity engine may also collect anonymous hardware statistics such as device model and operating system version. Details: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></p>
+
+<h2>Data retention and deletion</h2>
+<ul>
+<li><strong>In the game:</strong> AYARLAR (Settings) &gt; BİLGİ (Info) &gt; VERİLERİMİ SİL (Delete my data). This deletes your progress and settings on this device. If you have played online, your anonymous player ID is also deleted from Unity (this needs an internet connection).</li>
+<li><strong>By uninstalling the app:</strong> the save on your device is deleted.</li>
+<li>The anonymous player ID is kept at Unity until you delete it. Room information is deleted when the room closes.</li>
+<li>If you have uninstalled the game, see the <a href="{del_link}">data deletion page</a>. We respond to requests within {DAYS['en']}.</li>
+</ul>
+
+<h2>Children</h2>
+<p>The game is intended for a general audience aged 13 and over. We do not knowingly collect personal data from children under 13. If you are a parent or guardian with concerns, you can write to the address above.</p>
+
+<h2>Changes</h2>
+<p>If a new feature such as cloud saves, leaderboards, ads or purchases is added to the game, this policy is updated first and the new date is shown at the top.</p>
+<p class="meta">This English version is a translation of the Turkish policy.</p>
+</article>"""
+    return page("en", "privacy/", "Privacy Policy", b, f"{n} privacy policy", g=PR)
+
+def pr_support(lang):
+    n = PR["name"]
+    if lang == "tr":
+        b = f"""<article class="wrap doc">
+<h1>Destek</h1>
+<p>Bir sorun mu yaşıyorsun, ya da bir önerin mi var? Bize <a href="mailto:{EMAIL}?subject=Penguin%20Rush%20destek">{EMAIL}</a> adresinden yaz. Cihaz modelini, işletim sistemi sürümünü, oyunun sürüm numarasını (AYARLAR &gt; BİLGİ ekranının altında) ve sorunu kısaca yazman işimizi hızlandırır.</p>
+<h2>Sık sorulan sorular</h2>
+<h3>Arkadaşımla aynı yarışa nasıl girerim?</h3>
+<p>ARKADAŞLARLA'ya dokun, oda kur ve ekrandaki kodu arkadaşına gönder. Arkadaşın aynı ekrandan kodu girerek odana katılır. İkiniz de oyunun aynı sürümünü kullanmalısınız; biri eski sürümdeyse oyunu güncelleyin.</p>
+<h3>"Bağlantı kurulamadı" diyor.</h3>
+<p>İnternet bağlantını kontrol et ve tekrar dene. Mobil veri ya da başka bir Wi-Fi ağı denemek de işe yarayabilir. Sorun sürerse cihaz modeliyle birlikte bize yaz.</p>
+<h3>Online rakip bulamıyorum.</h3>
+<p>HIZLI OYNA birkaç saniye rakip arar. Kimse yoksa lobide bot ekleyip hemen başlayabilir ya da ÇEVRİMDIŞI modda botlara karşı oynayabilirsin.</p>
+<h3>Telefonumu değiştirdim, ilerlemem ne olacak?</h3>
+<p>Şu an ilerleme yalnızca cihazda saklanıyor, yeni cihaza taşınmıyor.</p>
+<h3>Satın alma ya da reklam var mı?</h3>
+<p>Şu an oyunda satın alma ve reklam yok. Şapka ve kostümler oyunda kazandığın balıklarla alınır ve yalnız görünüşü değiştirir.</p>
+<h3>Verilerimi nasıl silerim?</h3>
+<p>Oyunda AYARLAR &gt; BİLGİ &gt; VERİLERİMİ SİL. Ayrıntılar için <a href="../delete/">veri silme sayfasına</a> bak.</p>
+<p class="meta">Gizlilikle ilgili ayrıntılar için <a href="../privacy/">gizlilik politikası</a>.</p>
+</article>"""
+        return page("tr", "support/", "Destek", b, f"{n} destek ve sık sorulan sorular", g=PR)
+    b = f"""<article class="wrap doc">
+<h1>Support</h1>
+<p>Having a problem, or have an idea? Write to us at <a href="mailto:{EMAIL}?subject=Penguin%20Rush%20support">{EMAIL}</a>. Including your device model, OS version, the game's version number (at the bottom of the AYARLAR &gt; BİLGİ screen) and a short description of the problem helps us answer faster.</p>
+<p class="meta">The game's menus are currently in Turkish. English names are given in brackets.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I join the same race as my friend?</h3>
+<p>Tap ARKADAŞLARLA (With Friends), create a room and send the code on screen to your friend. Your friend enters the code on the same screen to join your room. You both need the same version of the game; if one of you has an older version, update the game.</p>
+<h3>It says "Bağlantı kurulamadı" (Could not connect).</h3>
+<p>Check your internet connection and try again. Trying mobile data or another Wi-Fi network can also help. If the problem continues, write to us with your device model.</p>
+<h3>I can't find online opponents.</h3>
+<p>HIZLI OYNA (Quick Play) searches for opponents for a few seconds. If nobody is around, you can add bots in the lobby and start right away, or play against bots in ÇEVRİMDIŞI (Offline) mode.</p>
+<h3>I changed my phone. What happens to my progress?</h3>
+<p>Right now progress is stored only on the device and does not move to a new device.</p>
+<h3>Are there purchases or ads?</h3>
+<p>There are currently no purchases or ads in the game. Hats and costumes are bought with fish you earn in the game and only change how you look.</p>
+<h3>How do I delete my data?</h3>
+<p>In the game: AYARLAR (Settings) &gt; BİLGİ (Info) &gt; VERİLERİMİ SİL (Delete my data). See the <a href="../delete/">data deletion page</a> for details.</p>
+<p class="meta">For privacy details, see the <a href="../privacy/">privacy policy</a>.</p>
+</article>"""
+    return page("en", "support/", "Support", b, f"{n} support and FAQ", g=PR)
+
+def pr_delete(lang):
+    n = PR["name"]
+    if lang == "tr":
+        mail = f"mailto:{EMAIL}?subject=Penguin%20Rush%20veri%20silme%20talebi"
+        b = f"""<article class="wrap doc">
+<h1>Veri silme</h1>
+<p>Bu sayfa, {DEV} tarafından geliştirilen <strong>{n}</strong> oyunundaki verilerini nasıl silebileceğini anlatır.</p>
+<h2>1. Oyunun içinden (en hızlı yol)</h2>
+<ol>
+<li>Oyunu aç, ana menüde <strong>AYARLAR</strong>'a dokun.</li>
+<li>Alttaki <strong>BİLGİ</strong> düğmesine dokun.</li>
+<li><strong>VERİLERİMİ SİL</strong>'e dokun, <strong>DEVAM ET</strong> ve <strong>EVET, HEPSİNİ SİL</strong> ile onayla.</li>
+</ol>
+<p>Bu cihazdaki tüm ilerlemen (balık, seviye, kıyafetler, kupalar, rekorlar) ve ayarların hemen silinir. Daha önce online oynadıysan anonim oyuncu kimliğin de Unity'den kalıcı olarak silinir. Kimliği silmek için internet gerekir; internet yoksa oyun hiçbir şeyi silmeden bunu söyler, bağlanıp tekrar denersin.</p>
+<h2>2. Oyunu kaldırdıysan</h2>
+<p>Cihazdaki kayıt, uygulamayı kaldırınca silinir.</p>
+<p>Online oynarken oluşan anonim oyuncu kimliği adına, e-postana veya telefonuna bağlı değildir ve oyunda bir hesap adı yoktur. Bu yüzden hangi kimliğin sana ait olduğunu bulamayız ve bunu senin adına silemeyiz. Bu kimlik yalnızca rastgele bir oyuncu numarasıdır; kişisel bilgi içermez. Oyunu kaldırınca bu kimliği açan anahtar da cihazdan silinir, eski kimlik bir daha kullanılmaz. Kimliğin de silinsin istiyorsan, oyunu kaldırmadan önce yukarıdaki adımları izle.</p>
+<p>Sorun ya da talebin için <a href="{mail}">{EMAIL}</a> adresine yazabilirsin. Talepleri {DAYS['tr']} içinde yanıtlarız.</p>
+<h2>Silinen veriler</h2>
+<ul>
+<li>Cihazdaki oyun ilerlemen ve ayarların,</li>
+<li>Unity Authentication'daki anonim oyuncu kimliğin (online oynadıysan).</li>
+</ul>
+<h2>Zaten saklanmayan veriler</h2>
+<ul>
+<li>Oda bilgileri (oda kodu, oyuncu sayısı) oda kapanınca kendiliğinden silinir.</li>
+<li>Oyuncu adın sunucuda saklanmaz; yalnızca yarış sırasında yarıştaki oyunculara gider.</li>
+</ul>
+<p class="meta">Ayrıntılar: <a href="../privacy/">gizlilik politikası</a>.</p>
+</article>"""
+        return page("tr", "delete/", "Veri silme", b, f"{n} veri silme", g=PR)
+    mail = f"mailto:{EMAIL}?subject=Penguin%20Rush%20data%20deletion%20request"
+    b = f"""<article class="wrap doc">
+<h1>Data deletion</h1>
+<p>This page explains how to delete your data in <strong>{n}</strong>, developed by {DEV}.</p>
+<p class="meta">The game's menus are currently in Turkish. English names are given in brackets.</p>
+<h2>1. In the game (fastest)</h2>
+<ol>
+<li>Open the game and tap <strong>AYARLAR</strong> (Settings) on the main menu.</li>
+<li>Tap the <strong>BİLGİ</strong> (Info) button at the bottom.</li>
+<li>Tap <strong>VERİLERİMİ SİL</strong> (Delete my data), then confirm with <strong>DEVAM ET</strong> (Continue) and <strong>EVET, HEPSİNİ SİL</strong> (Yes, delete everything).</li>
+</ol>
+<p>All your progress on this device (fish, level, outfits, trophies, records) and your settings are deleted right away. If you have played online, your anonymous player ID is also permanently deleted from Unity. Deleting the ID needs an internet connection; without one, the game tells you so without deleting anything, and you can connect and try again.</p>
+<h2>2. If you have uninstalled the game</h2>
+<p>The save on your device is deleted when you uninstall the app.</p>
+<p>The anonymous player ID created when you play online is not linked to your name, email or phone, and the game has no account name. This means we cannot tell which ID is yours and cannot delete it on your behalf. The ID is only a random player number and contains no personal information. When you uninstall the game, the key that opens this ID is removed from the device too, and the old ID is never used again. If you want the ID deleted as well, follow the steps above before uninstalling.</p>
+<p>For questions or requests, write to <a href="{mail}">{EMAIL}</a>. We respond within {DAYS['en']}.</p>
+<h2>Data that is deleted</h2>
+<ul>
+<li>Your game progress and settings on the device,</li>
+<li>Your anonymous player ID in Unity Authentication (if you played online).</li>
+</ul>
+<h2>Data that is not kept in the first place</h2>
+<ul>
+<li>Room information (room code, number of players) is deleted automatically when the room closes.</li>
+<li>Your player name is not stored on a server; it only goes to the players in your race while it lasts.</li>
+</ul>
+<p class="meta">Details: <a href="../privacy/">privacy policy</a>.</p>
+</article>"""
+    return page("en", "delete/", "Data deletion", b, f"{n} data deletion", g=PR)
+
 for lang in ("en", "tr"):
     write(lang, "", studio(lang))
     write(lang, "snip-and-spa", home(lang))
     write(lang, "snip-and-spa/privacy", privacy(lang))
     write(lang, "snip-and-spa/support", support(lang))
     write(lang, "snip-and-spa/delete", delete(lang))
+    write(lang, "penguin-rush", pr_home(lang))
+    write(lang, "penguin-rush/privacy", pr_privacy(lang))
+    write(lang, "penguin-rush/support", pr_support(lang))
+    write(lang, "penguin-rush/delete", pr_delete(lang))
 print("ok")
