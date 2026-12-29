@@ -20,47 +20,70 @@
 <main>
 <article class="wrap doc">
 <h1>Gizlilik Politikası</h1>
-<p class="meta">Son güncelleme: 27 Aralık 2026</p>
+<p class="meta">Son güncelleme: 28 Aralık 2026</p>
 <p><strong>Uygulama:</strong> Penguin Rush<br><strong>Geliştirici:</strong> Usluverse<br>
 <strong>İletişim:</strong> <a href="mailto:usluverse@gmail.com">usluverse@gmail.com</a><br>
 <strong>Veri silme talebi (web):</strong> <a href="../delete/">Veri silme sayfası</a></p>
 
 <h2>Kısaca</h2>
-<p>Penguin Rush adınızı, e-postanızı, telefon numaranızı, konumunuzu, rehberinizi veya fotoğraflarınızı istemez ve toplamaz. Oyunda reklam, analiz aracı, bildirim ve uygulama içi satın alma yoktur. Çevrimdışı oynarken oyun hiçbir oyun verisini cihazınızdan dışarı göndermez.</p>
+<p>Penguin Rush adınızı, e-postanızı, telefon numaranızı, konumunuzu, rehberinizi veya fotoğraflarınızı istemez ve toplamaz. Oyunun kendisi analiz aracı ve bildirim kullanmaz. Zorunlu (geçiş/banner) reklam yoktur; reklam yalnız siz istediğinizde, ödül karşılığında izlenir. Uygulama içi satın alma yalnız balık paketleridir; balık yalnız görünüş alır, oynanışa avantaj sağlamaz. İnternet olmadan da oynayabilirsiniz; bu sırada hiçbir oyun verisi cihazınızdan gönderilmez.</p>
 
-<h2>Cihazınızda kalan veriler</h2>
+<h2>Cihazınızda saklanan veriler</h2>
 <ul>
-<li><strong>Oyun ilerlemesi:</strong> balık, seviye, kıyafetler, kupalar, rekorlar ve görevler yalnızca cihazınızda saklanır.</li>
-<li><strong>Ayarlar:</strong> ses, kontrol yöntemi, grafik ve titreşim tercihleri yalnızca cihazınızda saklanır.</li>
+<li><strong>Oyun ilerlemesi:</strong> balık, seviye, kıyafetler, kupalar, rekorlar ve görevler cihazınızda saklanır; internet varken anonim oyuncu kimliğinize bağlı olarak Unity'nin sunucularında da tutulur (bkz. Bulut kaydı ve sıralama).</li>
+<li><strong>Ayarlar:</strong> ses, kontrol yöntemi, grafik ve titreşim tercihleri ile reklam tercihiniz yalnızca cihazınızda saklanır.</li>
 </ul>
 
 <h2>Online oynadığınızda</h2>
 <p>HIZLI OYNA veya ARKADAŞLARLA ile online yarıştığınızda oyun Unity Gaming Services hizmetlerini kullanır:</p>
 <ul>
-<li><strong>Anonim oyuncu kimliği:</strong> Unity <strong>Authentication</strong> size otomatik olarak anonim bir oyuncu kimliği verir. Sizden giriş, e-posta veya şifre istenmez.</li>
+<li><strong>Anonim oyuncu kimliği:</strong> Unity <strong>Authentication</strong> size otomatik olarak anonim bir oyuncu kimliği verir. Sizden giriş, e-posta veya şifre istenmez. Oda kurmak, eşleşmek, bulut kaydı ve sıralama aynı kimliği kullanır.</li>
 <li><strong>Oda ve eşleşme:</strong> Unity <strong>Multiplayer Services</strong> oyuncuları aynı odada buluşturur. Oda bilgileri (oda kodu, oyuncu sayısı, oyun sürümü) yarış süresince tutulur ve oda kapanınca silinir.</li>
 <li><strong>Bağlantı:</strong> Telefonlar Unity <strong>Relay</strong> sunucuları üzerinden birbirine bağlanır. Diğer oyuncular IP adresinizi görmez. Yarış, odayı kuran oyuncunun telefonunda yürür; yarış sırasında penguenlerin konumu, hareketleri ve eşyaları gibi oyun bilgileri oyuncular arasında aktarılır.</li>
-<li><strong>Oyuncu adı:</strong> Seçtiğiniz oyuncu adı (3–12 karakter) yarıştaki diğer oyunculara lobide ve sonuç tablosunda gösterilir. Ad cihazınızda saklanır, yalnızca yarış sırasında yarıştaki oyunculara iletilir. Uygunsuz kelimeler süzülür. Gerçek adınızı kullanmamanızı öneririz.</li>
+<li><strong>Oyuncu adı:</strong> Seçtiğiniz oyuncu adı (3–12 karakter) yarıştaki diğer oyunculara lobide ve sonuç tablosunda gösterilir. Ad cihazınızda saklanır; bulut kaydınızın parçası olarak sunucuda da tutulur ve sezon sıralamasında diğer oyunculara görünür. Uygunsuz kelimeler süzülür. Gerçek adınızı kullanmamanızı öneririz.</li>
 <li>Unity bu hizmetleri çalıştırırken IP adresinizden kaba konum (en yakın sunucuyu seçmek için) ve tanı bilgisi işleyebilir.</li>
 </ul>
 <p>Oyunda sohbet, sesli konuşma veya oyuncular arası mesajlaşma yoktur.</p>
 
+<h2>Bulut kaydı ve sıralama</h2>
+<p>Oyun ilerlemeniz, anonim oyuncu kimliğinize bağlı olarak Unity <strong>Cloud Code</strong> hizmetiyle ("PenguenProgress" modülü) Unity'nin sunucularında saklanır:</p>
+<ul>
+<li><strong>Saklanan veri:</strong> oyun ilerlemeniz (balık, seviye/XP, sahip olunan kıyafetler, kupa ve lig bilgisi, sezon puanı, görevler, rekorlar, başarımlar) ve seçtiğiniz oyuncu adı. Bunlar bir kayıt formu değildir; ad, e-posta veya telefon numarası içermez.</li>
+<li><strong>Sıralama:</strong> sezon sıralamasında en iyi 10 oyuncunun adı ve puanı ile kendi sıranız gösterilir. Diğer oyuncular sizinle ilgili yalnızca bu adı ve puanı görür.</li>
+<li><strong>Nasıl çalışır:</strong> her yarış ve ödül, ilerlemeyi değiştiren bir komut üretir; komutlar internet varken sunucuya gönderilir. İnternet yoksa cihazınızda bekler, bağlantı gelince gönderilir.</li>
+<li><strong>Saklama süresi:</strong> bulut kaydı ve anonim oyuncu kimliği, verilerinizi silene kadar saklanır (bkz. Verilerin saklanması ve silinmesi).</li>
+</ul>
+
+<h2>Reklamlar</h2>
+<p>Oyunda zorunlu reklam yoktur. Yalnızca ödüllü reklam vardır ve yalnız siz istediğinizde gösterilir: yarış sonunda 2 KATINA ÇIKAR'a dokunarak son yarışın balığını ikiye katlayabilirsiniz (günde en çok 5 kez). Reklam izlemedikçe reklam yazılımı hiç başlatılmaz.</p>
+<ul>
+<li><strong>Reklam ağı:</strong> Unity <strong>LevelPlay</strong> (ironSource Ads); LevelPlay üzerinden Unity Ads ağı da kullanılabilir.</li>
+<li><strong>Reklam tercihi:</strong> ilk reklamdan önce bir kez sorulur: reklamlar ilgi alanınıza göre (kişiselleştirilmiş) mi, genel mi gösterilsin. İki seçenek de aynı ödülü verir. Kararınızı daha sonra AYARLAR &gt; BİLGİ ekranından değiştirebilirsiniz.</li>
+<li><strong>Reklam ağının işleyebileceği veriler:</strong> reklam tanımlayıcısı (Android'te Advertising ID, iOS'ta IDFA — yalnız izin verirseniz), cihaz ve uygulama bilgileri (cihaz modeli, işletim sistemi ve uygulama sürümü), IP adresi ve reklam etkileşimleri. Genel reklamı seçerseniz bu veriler ilgi profilinizi oluşturmak için kullanılmaz.</li>
+<li>Haklarınız ve ayrıntılar: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></li>
+</ul>
+
+<h2>Uygulama içi satın alma</h2>
+<p>Balık Pazarı'nda gerçek parayla balık paketi satın alabilirsiniz. Ödeme, cihazınızın uygulama mağazası üzerinden yapılır (Android'de Google Play Faturalandırma, iOS'ta App Store); kart veya ödeme bilgisi bize gelmez, biz görmez ve saklamayız. Satın alma kaydı (alınan ürün, işlem kimliği) mağazada ve Unity'nin satın alma hizmetinde tutulur; mağazanın kuralları geçerlidir. Balık yalnız görünüş (şapka, kostüm) alır; oynanışa avantaj sağlamaz.</p>
+
 <h2>Unity</h2>
-<p>Bu hizmetler Unity Technologies tarafından sağlanır. Unity oyun motoru ayrıca cihaz modeli ve işletim sistemi sürümü gibi anonim donanım istatistikleri toplayabilir. Ayrıntılar: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></p>
+<p>Kimlik doğrulama, bulut kaydı, sıralama, çok oyunculu hizmetler, reklam ve satın alma Unity Technologies tarafından sağlanır ve Unity gizlilik politikasına tabidir. Unity oyun motoru ayrıca cihaz modeli ve işletim sistemi sürümü gibi anonim donanım istatistikleri toplayabilir. Ayrıntılar: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></p>
+
+<h2>ABD'de oturan kullanıcılar (CCPA)</h2>
+<p>Kişisel verilerinizi satmıyoruz. Reklam tercihinizde genel reklamı seçtiyseniz oyun, reklam SDK'sına ABD için "verilerimi satma / paylaşma" sinyalini gönderir. Kişiselleştirilmiş reklam seçmek yalnızca reklamların ilgi alanınıza göre gösterilmesine izin verir; bu bir veri satışı değildir.</p>
 
 <h2>Verilerin saklanması ve silinmesi</h2>
 <ul>
-<li><strong>Oyunun içinden:</strong> AYARLAR &gt; BİLGİ &gt; VERİLERİMİ SİL. Bu cihazdaki ilerlemeniz ve ayarlarınız silinir. Daha önce online oynadıysanız anonim oyuncu kimliğiniz de Unity'den silinir (bunun için internet gerekir).</li>
-<li><strong>Uygulamayı kaldırarak:</strong> cihazdaki kayıt silinir.</li>
-<li>Anonim oyuncu kimliği, siz silene kadar Unity'de saklanır. Oda bilgileri oda kapanınca silinir.</li>
-<li>Oyunu kaldırdıysanız <a href="../delete/">veri silme sayfasına</a> bakın. Talepleri 30 gün içinde yanıtlarız.</li>
+<li><strong>Oyunun içinden:</strong> AYARLAR &gt; BİLGİ &gt; VERİLERİMİ SİL. Bu cihazdaki ilerlemeniz ve ayarlarınız silinir. Daha önce online oynadıysanız anonim oyuncu kimliğiniz, kimliğe bağlı bulut ilerlemeniz ve sıralamadaki yeriniz de Unity'den kalıcı olarak silinir (bunlar için internet gerekir; internet yoksa oyun hiçbir şeyi silmeden sizi uyarır).</li>
+<li><strong>Uygulamayı kaldırarak:</strong> cihazdaki kayıt ve reklam tercihiniz silinir. Sunucudaki anonim kimlik ve bulut kaydı kaldırmayla gitmez; oyunu kaldırmadan önce yukarıdaki adımı uygulayın ya da <a href="../delete/">veri silme sayfasından</a> talep edin. Talepleri 30 gün içinde yanıtlarız.</li>
+<li>Oda bilgileri oda kapanınca silinir. Bulut kaydı ve anonim oyuncu kimliği siz silene kadar Unity'de saklanır.</li>
 </ul>
 
 <h2>Çocuklar</h2>
-<p>Oyun 13 yaş ve üzeri genel kitleye yöneliktir. 13 yaşın altındaki çocuklardan bilerek kişisel veri toplamayız. Bir ebeveyn veya vasi olarak endişeniz varsa yukarıdaki adrese yazabilirsiniz.</p>
+<p>Oyun 13 yaş ve üzeri genel kitleye yöneliktir. 13 yaşın altındaki çocuklardan bilerek kişisel veri toplamayız; oyun, reklam ağlarına "çocuk değil" (13+) bildirimi yapar. Bir ebeveyn veya vasi olarak endişeniz varsa yukarıdaki adrese yazabilirsiniz.</p>
 
 <h2>Değişiklikler</h2>
-<p>Oyuna bulut kaydı, sıralama, reklam veya satın alma gibi yeni bir özellik eklenirse bu politika önce güncellenir ve yeni tarih yukarıya yazılır.</p>
+<p>Oyuna yeni bir özellik eklenirse ya da bir hizmet değişirse bu politika güncellenir ve yeni tarih yukarıya yazılır.</p>
 </article>
 </main>
 <footer><div class="wrap">

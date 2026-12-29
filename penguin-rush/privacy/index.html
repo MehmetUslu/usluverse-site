@@ -20,47 +20,70 @@
 <main>
 <article class="wrap doc">
 <h1>Privacy Policy</h1>
-<p class="meta">Last updated: December 27, 2026</p>
+<p class="meta">Last updated: December 28, 2026</p>
 <p><strong>App:</strong> Penguin Rush<br><strong>Developer:</strong> Usluverse<br>
 <strong>Contact:</strong> <a href="mailto:usluverse@gmail.com">usluverse@gmail.com</a><br>
 <strong>Data deletion requests (web):</strong> <a href="../delete/">Data deletion page</a></p>
 
 <h2>In short</h2>
-<p>Penguin Rush does not ask for or collect your name, email address, phone number, location, contacts or photos. The game has no ads, no analytics tools, no notifications and no in-app purchases. When you play offline, the game sends no game data off your device.</p>
+<p>Penguin Rush does not ask for or collect your name, email address, phone number, location, contacts or photos. The game itself uses no analytics tools and sends no notifications. There are no forced (interstitial or banner) ads; ads are shown only when you ask for one, in exchange for a reward. In-app purchases are fish packs only; fish buys nothing but looks and gives no gameplay advantage. You can play without internet; while you are offline, no game data leaves your device.</p>
 
-<h2>Data that stays on your device</h2>
+<h2>Data stored on your device</h2>
 <ul>
-<li><strong>Game progress:</strong> fish, level, outfits, trophies, records and quests are stored only on your device.</li>
-<li><strong>Settings:</strong> sound, control method, graphics and vibration preferences are stored only on your device.</li>
+<li><strong>Game progress:</strong> fish, level, outfits, trophies, records and quests are stored on your device; when internet is available they are also kept on Unity's servers under your anonymous player ID (see Cloud save and leaderboards).</li>
+<li><strong>Settings:</strong> sound, control method, graphics and vibration preferences, and your ad preference are stored only on your device.</li>
 </ul>
 
 <h2>When you play online</h2>
 <p>When you race online with HIZLI OYNA (Quick Play) or ARKADAŞLARLA (With Friends), the game uses Unity Gaming Services:</p>
 <ul>
-<li><strong>Anonymous player ID:</strong> Unity <strong>Authentication</strong> automatically gives you an anonymous player ID. You are not asked to sign in or for an email or password.</li>
+<li><strong>Anonymous player ID:</strong> Unity <strong>Authentication</strong> automatically gives you an anonymous player ID. You are not asked to sign in or for an email or password. Rooms, matchmaking, cloud save and leaderboards all use the same ID.</li>
 <li><strong>Rooms and matchmaking:</strong> Unity <strong>Multiplayer Services</strong> brings players together in the same room. Room information (room code, number of players, game version) is kept while the race lasts and deleted when the room closes.</li>
 <li><strong>Connection:</strong> Phones connect to each other through Unity <strong>Relay</strong> servers. Other players do not see your IP address. The race runs on the phone of the player who created the room; during the race, game information such as the penguins' positions, movements and items is exchanged between players.</li>
-<li><strong>Player name:</strong> The player name you choose (3–12 characters) is shown to the other players in the race, in the lobby and on the results table. The name is stored on your device and sent only to the players in your race while it lasts. Inappropriate words are filtered. We recommend not using your real name.</li>
+<li><strong>Player name:</strong> The player name you choose (3–12 characters) is shown to the other players in the race, in the lobby and on the results table. The name is stored on your device; as part of your cloud save it is also kept on the server and shown to other players on the season leaderboard. Inappropriate words are filtered. We recommend not using your real name.</li>
 <li>While running these services, Unity may process coarse location derived from your IP address (to pick the nearest server) and diagnostic information.</li>
 </ul>
 <p>The game has no chat, voice chat or messaging between players.</p>
 
+<h2>Cloud save and leaderboards</h2>
+<p>Your game progress is stored on Unity's servers under your anonymous player ID, using Unity <strong>Cloud Code</strong> (the "PenguenProgress" module):</p>
+<ul>
+<li><strong>Data stored:</strong> your game progress (fish, level/XP, owned outfits, trophy and league information, season points, quests, records, achievements) and the player name you chose. This is not a sign-up form; it contains no name, email or phone number.</li>
+<li><strong>Leaderboard:</strong> the season leaderboard shows the names and points of the top 10 players, plus your own rank. Other players see only this name and this score about you.</li>
+<li><strong>How it works:</strong> every race and reward produces a command that changes your progress; commands are sent to the server while you are online. Without internet they wait on your device and are sent when the connection returns.</li>
+<li><strong>Retention:</strong> the cloud save and the anonymous player ID are kept until you delete your data (see Data retention and deletion).</li>
+</ul>
+
+<h2>Ads</h2>
+<p>There are no forced ads in the game. There are only rewarded ads, shown only when you ask for one: after a race you can double that race's fish (at most 5 times a day). Until you tap the ad button, the ad software is never started.</p>
+<ul>
+<li><strong>Ad network:</strong> Unity <strong>LevelPlay</strong> (ironSource Ads); the Unity Ads network may also be used through LevelPlay.</li>
+<li><strong>Ad preference:</strong> before your first ad you are asked once whether ads should be chosen by your interests (personalized) or general. Both choices give the same reward. You can change your choice later in the AYARLAR (Settings) &gt; BİLGİ (Info) screen.</li>
+<li><strong>Data the ad network may process:</strong> your advertising identifier (Advertising ID on Android, IDFA on iOS — only if you allow it), device and app information (device model, operating system and app version), IP address, and ad interactions. If you choose general ads, this data is not used to build an interest profile about you.</li>
+<li>Your rights and details: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></li>
+</ul>
+
+<h2>In-app purchases</h2>
+<p>In the Fish Market you can buy fish packs with real money. Payment is handled by your device's app store (Google Play Billing on Android, the App Store on iOS); your card or payment details never reach us — we do not see or store them. Purchase records (the product bought, the transaction ID) are kept by the store and Unity's purchasing service, under the store's own rules. Fish buys nothing but looks (hats, costumes); it gives no gameplay advantage.</p>
+
 <h2>Unity</h2>
-<p>These services are provided by Unity Technologies. The Unity engine may also collect anonymous hardware statistics such as device model and operating system version. Details: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></p>
+<p>Authentication, cloud save, leaderboards, multiplayer services, ads and purchases are provided by Unity Technologies and governed by Unity's privacy policy. The Unity engine may also collect anonymous hardware statistics such as device model and operating system version. Details: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></p>
+
+<h2>Users in the United States (CCPA)</h2>
+<p>We do not sell your personal data. If you choose general ads in the ad preference, the game sends a "do not sell / do not share" signal to the ad SDK for the United States. Choosing personalized ads only allows ads to be shown based on your interests; it is not a sale of data.</p>
 
 <h2>Data retention and deletion</h2>
 <ul>
-<li><strong>In the game:</strong> AYARLAR (Settings) &gt; BİLGİ (Info) &gt; VERİLERİMİ SİL (Delete my data). This deletes your progress and settings on this device. If you have played online, your anonymous player ID is also deleted from Unity (this needs an internet connection).</li>
-<li><strong>By uninstalling the app:</strong> the save on your device is deleted.</li>
-<li>The anonymous player ID is kept at Unity until you delete it. Room information is deleted when the room closes.</li>
-<li>If you have uninstalled the game, see the <a href="../delete/">data deletion page</a>. We respond to requests within 30 days.</li>
+<li><strong>In the game:</strong> AYARLAR (Settings) &gt; BİLGİ (Info) &gt; VERİLERİMİ SİL (Delete my data). This deletes your progress and settings on this device. If you have played online, your anonymous player ID, the cloud save linked to it and your place on the leaderboard are also permanently deleted from Unity (this needs an internet connection; without one, the game warns you and deletes nothing).</li>
+<li><strong>By uninstalling the app:</strong> the save and your ad preference on your device are deleted. The anonymous ID and cloud save on the server do not go away with uninstalling; follow the steps above before uninstalling, or request deletion through the <a href="../delete/">data deletion page</a>. We respond to requests within 30 days.</li>
+<li>Room information is deleted when the room closes. The cloud save and the anonymous player ID are kept at Unity until you delete them.</li>
 </ul>
 
 <h2>Children</h2>
-<p>The game is intended for a general audience aged 13 and over. We do not knowingly collect personal data from children under 13. If you are a parent or guardian with concerns, you can write to the address above.</p>
+<p>The game is intended for a general audience aged 13 and over. We do not knowingly collect personal data from children under 13; the game tells the ad networks that the player is not a child (13+). If you are a parent or guardian with concerns, you can write to the address above.</p>
 
 <h2>Changes</h2>
-<p>If a new feature such as cloud saves, leaderboards, ads or purchases is added to the game, this policy is updated first and the new date is shown at the top.</p>
+<p>If a new feature is added to the game or a service changes, this policy is updated and the new date is shown at the top.</p>
 <p class="meta">This English version is a translation of the Turkish policy.</p>
 </article>
 </main>
