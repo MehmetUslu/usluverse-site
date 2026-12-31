@@ -605,8 +605,8 @@ def pr_privacy(lang):
 <p>Oyunda zorunlu reklam yoktur. Yalnızca ödüllü reklam vardır ve yalnız siz istediğinizde gösterilir: yarış sonunda 2 KATINA ÇIKAR'a dokunarak son yarışın balığını ikiye katlayabilirsiniz (günde en çok 5 kez). Reklam izlemedikçe reklam yazılımı hiç başlatılmaz.</p>
 <ul>
 <li><strong>Reklam ağı:</strong> reklamlar Unity <strong>LevelPlay</strong> reklam aracılık hizmeti üzerinden <strong>Unity Ads</strong> ağından gelir.</li>
-<li><strong>Reklam tercihi:</strong> ilk reklamdan önce bir kez sorulur: reklamlar ilgi alanınıza göre (kişiselleştirilmiş) mi, genel mi gösterilsin. İki seçenek de aynı ödülü verir. Kararınızı daha sonra AYARLAR &gt; BİLGİ ekranından değiştirebilirsiniz.</li>
-<li><strong>Reklam ağının işleyebileceği veriler:</strong> reklam tanımlayıcısı (Android'te Advertising ID, iOS'ta IDFA — yalnız izin verirseniz), cihaz ve uygulama bilgileri (cihaz modeli, işletim sistemi ve uygulama sürümü), IP adresi ve reklam etkileşimleri. Genel reklamı seçerseniz bu veriler ilgi profilinizi oluşturmak için kullanılmaz.</li>
+<li><strong>Reklam tercihi:</strong> ilk reklamdan önce bir kez sorulur: reklamlar ilgi alanınıza göre (kişiselleştirilmiş) mi, genel mi gösterilsin. İki seçenek de aynı ödülü verir. Kararınızı daha sonra AYARLAR &gt; BİLGİ ekranından değiştirebilirsiniz. <strong>iOS'ta</strong> bu soru sorulmaz: reklamlar her zaman genel gösterilir, ilgi alanına göre seçilmez.</li>
+<li><strong>Reklam ağının işleyebileceği veriler:</strong> reklam tanımlayıcısı (Android'de Advertising ID; iOS'ta oyun izin istemez, IDFA kullanılmaz), cihaz ve uygulama bilgileri (cihaz modeli, işletim sistemi ve uygulama sürümü), IP adresi ve reklam etkileşimleri. Genel reklamı seçerseniz bu veriler ilgi profilinizi oluşturmak için kullanılmaz.</li>
 <li>Haklarınız ve ayrıntılar: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></li>
 </ul>
 
@@ -674,8 +674,8 @@ def pr_privacy(lang):
 <p>There are no forced ads in the game. There are only rewarded ads, shown only when you ask for one: after a race you can double that race's fish (at most 5 times a day). Until you tap the ad button, the ad software is never started.</p>
 <ul>
 <li><strong>Ad network:</strong> ads come from the <strong>Unity Ads</strong> network through the Unity <strong>LevelPlay</strong> ad mediation service.</li>
-<li><strong>Ad preference:</strong> before your first ad you are asked once whether ads should be chosen by your interests (personalized) or general. Both choices give the same reward. You can change your choice later in the AYARLAR (Settings) &gt; BİLGİ (Info) screen.</li>
-<li><strong>Data the ad network may process:</strong> your advertising identifier (Advertising ID on Android, IDFA on iOS — only if you allow it), device and app information (device model, operating system and app version), IP address, and ad interactions. If you choose general ads, this data is not used to build an interest profile about you.</li>
+<li><strong>Ad preference:</strong> before your first ad you are asked once whether ads should be chosen by your interests (personalized) or general. Both choices give the same reward. You can change your choice later in the AYARLAR (Settings) &gt; BİLGİ (Info) screen. <strong>On iOS</strong> you are not asked: ads are always general and never chosen by your interests.</li>
+<li><strong>Data the ad network may process:</strong> your advertising identifier (Advertising ID on Android; on iOS the game does not ask for permission and IDFA is not used), device and app information (device model, operating system and app version), IP address, and ad interactions. If you choose general ads, this data is not used to build an interest profile about you.</li>
 <li>Your rights and details: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></li>
 </ul>
 
@@ -720,7 +720,7 @@ def pr_support(lang):
 <h3>Telefonumu değiştirdim, ilerlemem ne olacak?</h3>
 <p>İlerlemen cihazında saklanır; internet varken Unity sunucusunda da yedeklenir. Telefonunda Google Play Games'e (Android) ya da Game Center'a (iOS) girdiysen kaydın bu hesaba kendiliğinden bağlanır: yeni telefonda ya da oyunu silip yeniden yükleyince aynı hesapla oyunu açman yeterli, internet varken kaydın geri gelir. Android'den iPhone'a ya da iPhone'dan Android'e taşıma yok. Sorun olursa <a href="mailto:{EMAIL}?subject=Penguin%20Rush%20destek">{EMAIL}</a> adresinden bize yaz.</p>
 <h3>Satın alma ya da reklam var mı?</h3>
-<p>Zorunlu reklam yok. Yarış sonunda istersen ödüllü reklam izleyip o yarışın balığını ikiye katlayabilirsin (günde en çok 5 kez). Balık Pazarı'nda gerçek parayla balık paketi alınabilir. Şapka, kostüm ve görünüşler yalnız görünüşü değiştirir; hiçbir satın alma oyunda avantaj sağlamaz. Reklam tercihini (ilgi alanına göre / genel) AYARLAR &gt; BİLGİ'den değiştirebilirsin.</p>
+<p>Zorunlu reklam yok. Yarış sonunda istersen ödüllü reklam izleyip o yarışın balığını ikiye katlayabilirsin (günde en çok 5 kez). Balık Pazarı'nda gerçek parayla balık paketi alınabilir. Şapka, kostüm ve görünüşler yalnız görünüşü değiştirir; hiçbir satın alma oyunda avantaj sağlamaz. Android'de reklam tercihini (ilgi alanına göre / genel) AYARLAR &gt; BİLGİ'den değiştirebilirsin; iOS'ta reklamlar hep genel.</p>
 <h3>Verilerimi nasıl silerim?</h3>
 <p>Oyunda AYARLAR &gt; BİLGİ &gt; VERİLERİMİ SİL. Ayrıntılar için <a href="../delete/">veri silme sayfasına</a> bak.</p>
 <p class="meta">Gizlilikle ilgili ayrıntılar için <a href="../privacy/">gizlilik politikası</a>.</p>
@@ -740,7 +740,7 @@ def pr_support(lang):
 <h3>I changed my phone. What happens to my progress?</h3>
 <p>Your progress is stored on your device; when there is an internet connection, it is also backed up on Unity's server. If you are signed in to Google Play Games (Android) or Game Center (iOS) on your phone, your save is linked to that account automatically: on a new phone, or after deleting and reinstalling the game, just open the game with the same account and your save comes back while you are online. Moving between Android and iPhone is not possible. If you run into a problem, write to us at <a href="mailto:{EMAIL}?subject=Penguin%20Rush%20support">{EMAIL}</a>.</p>
 <h3>Are there purchases or ads?</h3>
-<p>There are no forced ads. After a race, you can choose to watch a rewarded ad to double the fish from that race (at most 5 times a day). In the Fish Market (Balık Pazarı) you can buy fish packs with real money. Hats, costumes and looks only change your appearance; no purchase gives an in-game advantage. You can change your ad preference (interest-based / general) under AYARLAR (Settings) &gt; BİLGİ (Info).</p>
+<p>There are no forced ads. After a race, you can choose to watch a rewarded ad to double the fish from that race (at most 5 times a day). In the Fish Market (Balık Pazarı) you can buy fish packs with real money. Hats, costumes and looks only change your appearance; no purchase gives an in-game advantage. On Android you can change your ad preference (interest-based / general) under AYARLAR (Settings) &gt; BİLGİ (Info); on iOS ads are always general.</p>
 <h3>How do I delete my data?</h3>
 <p>In the game: AYARLAR (Settings) &gt; BİLGİ (Info) &gt; VERİLERİMİ SİL (Delete my data). See the <a href="../delete/">data deletion page</a> for details.</p>
 <p class="meta">For privacy details, see the <a href="../privacy/">privacy policy</a>.</p>
