@@ -50,13 +50,14 @@
 <p>Oyun ilerlemeniz, anonim oyuncu kimliğinize bağlı olarak Unity <strong>Cloud Code</strong> hizmetiyle ("PenguenProgress" modülü) Unity'nin sunucularında saklanır:</p>
 <ul>
 <li><strong>Saklanan veri:</strong> oyun ilerlemeniz (balık, seviye/XP, sahip olunan kıyafetler, kupa ve lig bilgisi, sezon puanı, görevler, rekorlar, başarımlar) ve seçtiğiniz oyuncu adı. Bunlar bir kayıt formu değildir; ad, e-posta veya telefon numarası içermez.</li>
+<li><strong>Yarış raporları:</strong> herkese açık bir yarış bitince her oyuncunun oyunu bitiş sırasını (oyuncu numaraları ve süreler) sunucuya bildirir; sezon puanı, oyuncuların çoğu aynı sırayı bildirdiğinde verilir. Bu raporlar ad içermez, yalnız rastgele oyuncu numaraları içerir.</li>
 <li><strong>Sıralama:</strong> sezon sıralamasında en iyi 10 oyuncunun adı ve puanı ile kendi sıranız gösterilir. Diğer oyuncular sizinle ilgili yalnızca bu adı ve puanı görür.</li>
 <li><strong>Nasıl çalışır:</strong> her yarış ve ödül, ilerlemeyi değiştiren bir komut üretir; komutlar internet varken sunucuya gönderilir. İnternet yoksa cihazınızda bekler, bağlantı gelince gönderilir.</li>
 <li><strong>Saklama süresi:</strong> bulut kaydı ve anonim oyuncu kimliği, verilerinizi silene kadar saklanır (bkz. Verilerin saklanması ve silinmesi).</li>
 </ul>
 
 <h2>Reklamlar</h2>
-<p>Oyunda zorunlu reklam yoktur. Yalnızca ödüllü reklam vardır ve yalnız siz istediğinizde gösterilir: yarış sonunda 2 KATINA ÇIKAR'a dokunarak son yarışın balığını ikiye katlayabilirsiniz (günde en çok 5 kez). Reklam izlemedikçe reklam yazılımı hiç başlatılmaz.</p>
+<p>Oyunda zorunlu reklam yoktur. Yalnızca ödüllü reklam vardır ve yalnız siz istediğinizde gösterilir: yarış sonunda 2 KATINA ÇIKAR'a dokunarak son yarışın balığını ikiye katlayabilirsiniz (günde en çok 5 kez); günlük giriş ödülünü bir reklamla ikiye katlayabilirsiniz (günde 1 kez); Balık Pazarı'ndaki balık paketleri penceresinde reklam izleyip ücretsiz 30 balık alabilirsiniz (günde en çok 3 kez). Reklam izlemedikçe reklam yazılımı hiç başlatılmaz.</p>
 <ul>
 <li><strong>Reklam ağı:</strong> reklamlar Unity <strong>LevelPlay</strong> reklam aracılık hizmeti üzerinden <strong>Unity Ads</strong> ağından gelir.</li>
 <li><strong>Reklam tercihi:</strong> ilk reklamdan önce bir kez sorulur: reklamlar ilgi alanınıza göre (kişiselleştirilmiş) mi, genel mi gösterilsin. İki seçenek de aynı ödülü verir. Kararınızı daha sonra AYARLAR &gt; BİLGİ ekranından değiştirebilirsiniz. <strong>iOS'ta</strong> bu soru sorulmaz: reklamlar her zaman genel gösterilir, ilgi alanına göre seçilmez.</li>
@@ -75,7 +76,7 @@
 
 <h2>Verilerin saklanması ve silinmesi</h2>
 <ul>
-<li><strong>Oyunun içinden:</strong> AYARLAR &gt; BİLGİ &gt; VERİLERİMİ SİL. Bu cihazdaki ilerlemeniz ve ayarlarınız silinir. Daha önce online oynadıysanız anonim oyuncu kimliğiniz, kimliğe bağlı bulut ilerlemeniz, sıralamadaki yeriniz ve Google Play Games / Game Center bağlantısı da Unity'den kalıcı olarak silinir (bunlar için internet gerekir; internet yoksa oyun hiçbir şeyi silmeden sizi uyarır).</li>
+<li><strong>Oyunun içinden:</strong> AYARLAR &gt; BİLGİ &gt; VERİLERİMİ SİL. Bu cihazdaki ilerlemeniz ve ayarlarınız silinir. Daha önce online oynadıysanız anonim oyuncu kimliğiniz, kimliğe bağlı bulut ilerlemeniz, sıralamadaki yeriniz, gönderdiğiniz yarış raporları ve Google Play Games / Game Center bağlantısı da Unity'den kalıcı olarak silinir. Önce sunucudaki veriler silinir; sunucu silemezse (ör. internet yoksa) oyun hiçbir şeyi silmeden sizi uyarır.</li>
 <li><strong>Uygulamayı kaldırarak:</strong> cihazdaki kayıt ve reklam tercihiniz silinir. Sunucudaki kimlik ve bulut kaydı kaldırmayla gitmez. Kaydınız Google Play Games ya da Game Center hesabınıza bağlıysa oyunu yeniden yükleyip aynı hesapla açınca kaydınız geri gelir ve yukarıdaki adımla silebilirsiniz. Ayrıntılar ve talep için <a href="../delete/">veri silme sayfası</a>. Talepleri 30 gün içinde yanıtlarız.</li>
 <li>Oda bilgileri oda kapanınca silinir. Bulut kaydı ve anonim oyuncu kimliği siz silene kadar Unity'de saklanır.</li>
 </ul>

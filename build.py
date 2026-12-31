@@ -596,13 +596,14 @@ def pr_privacy(lang):
 <p>Oyun ilerlemeniz, anonim oyuncu kimliğinize bağlı olarak Unity <strong>Cloud Code</strong> hizmetiyle ("PenguenProgress" modülü) Unity'nin sunucularında saklanır:</p>
 <ul>
 <li><strong>Saklanan veri:</strong> oyun ilerlemeniz (balık, seviye/XP, sahip olunan kıyafetler, kupa ve lig bilgisi, sezon puanı, görevler, rekorlar, başarımlar) ve seçtiğiniz oyuncu adı. Bunlar bir kayıt formu değildir; ad, e-posta veya telefon numarası içermez.</li>
+<li><strong>Yarış raporları:</strong> herkese açık bir yarış bitince her oyuncunun oyunu bitiş sırasını (oyuncu numaraları ve süreler) sunucuya bildirir; sezon puanı, oyuncuların çoğu aynı sırayı bildirdiğinde verilir. Bu raporlar ad içermez, yalnız rastgele oyuncu numaraları içerir.</li>
 <li><strong>Sıralama:</strong> sezon sıralamasında en iyi 10 oyuncunun adı ve puanı ile kendi sıranız gösterilir. Diğer oyuncular sizinle ilgili yalnızca bu adı ve puanı görür.</li>
 <li><strong>Nasıl çalışır:</strong> her yarış ve ödül, ilerlemeyi değiştiren bir komut üretir; komutlar internet varken sunucuya gönderilir. İnternet yoksa cihazınızda bekler, bağlantı gelince gönderilir.</li>
 <li><strong>Saklama süresi:</strong> bulut kaydı ve anonim oyuncu kimliği, verilerinizi silene kadar saklanır (bkz. Verilerin saklanması ve silinmesi).</li>
 </ul>
 
 <h2>Reklamlar</h2>
-<p>Oyunda zorunlu reklam yoktur. Yalnızca ödüllü reklam vardır ve yalnız siz istediğinizde gösterilir: yarış sonunda 2 KATINA ÇIKAR'a dokunarak son yarışın balığını ikiye katlayabilirsiniz (günde en çok 5 kez). Reklam izlemedikçe reklam yazılımı hiç başlatılmaz.</p>
+<p>Oyunda zorunlu reklam yoktur. Yalnızca ödüllü reklam vardır ve yalnız siz istediğinizde gösterilir: yarış sonunda 2 KATINA ÇIKAR'a dokunarak son yarışın balığını ikiye katlayabilirsiniz (günde en çok 5 kez); günlük giriş ödülünü bir reklamla ikiye katlayabilirsiniz (günde 1 kez); Balık Pazarı'ndaki balık paketleri penceresinde reklam izleyip ücretsiz 30 balık alabilirsiniz (günde en çok 3 kez). Reklam izlemedikçe reklam yazılımı hiç başlatılmaz.</p>
 <ul>
 <li><strong>Reklam ağı:</strong> reklamlar Unity <strong>LevelPlay</strong> reklam aracılık hizmeti üzerinden <strong>Unity Ads</strong> ağından gelir.</li>
 <li><strong>Reklam tercihi:</strong> ilk reklamdan önce bir kez sorulur: reklamlar ilgi alanınıza göre (kişiselleştirilmiş) mi, genel mi gösterilsin. İki seçenek de aynı ödülü verir. Kararınızı daha sonra AYARLAR &gt; BİLGİ ekranından değiştirebilirsiniz. <strong>iOS'ta</strong> bu soru sorulmaz: reklamlar her zaman genel gösterilir, ilgi alanına göre seçilmez.</li>
@@ -621,7 +622,7 @@ def pr_privacy(lang):
 
 <h2>Verilerin saklanması ve silinmesi</h2>
 <ul>
-<li><strong>Oyunun içinden:</strong> AYARLAR &gt; BİLGİ &gt; VERİLERİMİ SİL. Bu cihazdaki ilerlemeniz ve ayarlarınız silinir. Daha önce online oynadıysanız anonim oyuncu kimliğiniz, kimliğe bağlı bulut ilerlemeniz, sıralamadaki yeriniz ve Google Play Games / Game Center bağlantısı da Unity'den kalıcı olarak silinir (bunlar için internet gerekir; internet yoksa oyun hiçbir şeyi silmeden sizi uyarır).</li>
+<li><strong>Oyunun içinden:</strong> AYARLAR &gt; BİLGİ &gt; VERİLERİMİ SİL. Bu cihazdaki ilerlemeniz ve ayarlarınız silinir. Daha önce online oynadıysanız anonim oyuncu kimliğiniz, kimliğe bağlı bulut ilerlemeniz, sıralamadaki yeriniz, gönderdiğiniz yarış raporları ve Google Play Games / Game Center bağlantısı da Unity'den kalıcı olarak silinir. Önce sunucudaki veriler silinir; sunucu silemezse (ör. internet yoksa) oyun hiçbir şeyi silmeden sizi uyarır.</li>
 <li><strong>Uygulamayı kaldırarak:</strong> cihazdaki kayıt ve reklam tercihiniz silinir. Sunucudaki kimlik ve bulut kaydı kaldırmayla gitmez. Kaydınız Google Play Games ya da Game Center hesabınıza bağlıysa oyunu yeniden yükleyip aynı hesapla açınca kaydınız geri gelir ve yukarıdaki adımla silebilirsiniz. Ayrıntılar ve talep için <a href="{del_link}">veri silme sayfası</a>. Talepleri {DAYS['tr']} içinde yanıtlarız.</li>
 <li>Oda bilgileri oda kapanınca silinir. Bulut kaydı ve anonim oyuncu kimliği siz silene kadar Unity'de saklanır.</li>
 </ul>
@@ -665,13 +666,14 @@ def pr_privacy(lang):
 <p>Your game progress is stored on Unity's servers under your anonymous player ID, using Unity <strong>Cloud Code</strong> (the "PenguenProgress" module):</p>
 <ul>
 <li><strong>Data stored:</strong> your game progress (fish, level/XP, owned outfits, trophy and league information, season points, quests, records, achievements) and the player name you chose. This is not a sign-up form; it contains no name, email or phone number.</li>
+<li><strong>Race reports:</strong> when a public race ends, each player's game reports the finishing order (player numbers and times) to the server; season points are awarded when most players report the same order. These reports contain no names, only random player numbers.</li>
 <li><strong>Leaderboard:</strong> the season leaderboard shows the names and points of the top 10 players, plus your own rank. Other players see only this name and this score about you.</li>
 <li><strong>How it works:</strong> every race and reward produces a command that changes your progress; commands are sent to the server while you are online. Without internet they wait on your device and are sent when the connection returns.</li>
 <li><strong>Retention:</strong> the cloud save and the anonymous player ID are kept until you delete your data (see Data retention and deletion).</li>
 </ul>
 
 <h2>Ads</h2>
-<p>There are no forced ads in the game. There are only rewarded ads, shown only when you ask for one: after a race you can double that race's fish (at most 5 times a day). Until you tap the ad button, the ad software is never started.</p>
+<p>There are no forced ads in the game. There are only rewarded ads, shown only when you ask for one: after a race you can double that race's fish (at most 5 times a day); you can double your daily login reward with one ad (once a day); and in the fish packs window of the Fish Market you can watch an ad for 30 free fish (at most 3 times a day). Until you tap the ad button, the ad software is never started.</p>
 <ul>
 <li><strong>Ad network:</strong> ads come from the <strong>Unity Ads</strong> network through the Unity <strong>LevelPlay</strong> ad mediation service.</li>
 <li><strong>Ad preference:</strong> before your first ad you are asked once whether ads should be chosen by your interests (personalized) or general. Both choices give the same reward. You can change your choice later in the AYARLAR (Settings) &gt; BİLGİ (Info) screen. <strong>On iOS</strong> you are not asked: ads are always general and never chosen by your interests.</li>
@@ -690,7 +692,7 @@ def pr_privacy(lang):
 
 <h2>Data retention and deletion</h2>
 <ul>
-<li><strong>In the game:</strong> AYARLAR (Settings) &gt; BİLGİ (Info) &gt; VERİLERİMİ SİL (Delete my data). This deletes your progress and settings on this device. If you have played online, your anonymous player ID, the cloud save linked to it, your place on the leaderboard and the Google Play Games / Game Center link are also permanently deleted from Unity (this needs an internet connection; without one, the game warns you and deletes nothing).</li>
+<li><strong>In the game:</strong> AYARLAR (Settings) &gt; BİLGİ (Info) &gt; VERİLERİMİ SİL (Delete my data). This deletes your progress and settings on this device. If you have played online, your anonymous player ID, the cloud save linked to it, your place on the leaderboard, the race reports you sent and the Google Play Games / Game Center link are also permanently deleted from Unity. The server data is deleted first; if the server cannot delete it (for example without internet), the game warns you and deletes nothing.</li>
 <li><strong>By uninstalling the app:</strong> the save and your ad preference on your device are deleted. The ID and cloud save on the server do not go away with uninstalling. If your save is linked to your Google Play Games or Game Center account, reinstalling the game and opening it with the same account brings your save back, and you can then delete it with the steps above. For details and requests, see the <a href="{del_link}">data deletion page</a>. We respond to requests within {DAYS['en']}.</li>
 <li>Room information is deleted when the room closes. The cloud save and the anonymous player ID are kept at Unity until you delete them.</li>
 </ul>
@@ -720,7 +722,7 @@ def pr_support(lang):
 <h3>Telefonumu değiştirdim, ilerlemem ne olacak?</h3>
 <p>İlerlemen cihazında saklanır; internet varken Unity sunucusunda da yedeklenir. Telefonunda Google Play Games'e (Android) ya da Game Center'a (iOS) girdiysen kaydın bu hesaba kendiliğinden bağlanır: yeni telefonda ya da oyunu silip yeniden yükleyince aynı hesapla oyunu açman yeterli, internet varken kaydın geri gelir. Android'den iPhone'a ya da iPhone'dan Android'e taşıma yok. Sorun olursa <a href="mailto:{EMAIL}?subject=Penguin%20Rush%20destek">{EMAIL}</a> adresinden bize yaz.</p>
 <h3>Satın alma ya da reklam var mı?</h3>
-<p>Zorunlu reklam yok. Yarış sonunda istersen ödüllü reklam izleyip o yarışın balığını ikiye katlayabilirsin (günde en çok 5 kez). Balık Pazarı'nda gerçek parayla balık paketi alınabilir. Şapka, kostüm ve görünüşler yalnız görünüşü değiştirir; hiçbir satın alma oyunda avantaj sağlamaz. Android'de reklam tercihini (ilgi alanına göre / genel) AYARLAR &gt; BİLGİ'den değiştirebilirsin; iOS'ta reklamlar hep genel.</p>
+<p>Zorunlu reklam yok. Yarış sonunda istersen ödüllü reklam izleyip o yarışın balığını ikiye katlayabilirsin (günde en çok 5 kez). Günlük giriş ödülünü de bir reklamla ikiye katlayabilirsin (günde 1 kez) ve balık paketleri penceresinde reklam izleyip ücretsiz 30 balık alabilirsin (günde en çok 3 kez). Balık Pazarı'nda gerçek parayla balık paketi alınabilir. Şapka, kostüm ve görünüşler yalnız görünüşü değiştirir; hiçbir satın alma oyunda avantaj sağlamaz. Android'de reklam tercihini (ilgi alanına göre / genel) AYARLAR &gt; BİLGİ'den değiştirebilirsin; iOS'ta reklamlar hep genel.</p>
 <h3>Verilerimi nasıl silerim?</h3>
 <p>Oyunda AYARLAR &gt; BİLGİ &gt; VERİLERİMİ SİL. Ayrıntılar için <a href="../delete/">veri silme sayfasına</a> bak.</p>
 <p class="meta">Gizlilikle ilgili ayrıntılar için <a href="../privacy/">gizlilik politikası</a>.</p>
@@ -740,7 +742,7 @@ def pr_support(lang):
 <h3>I changed my phone. What happens to my progress?</h3>
 <p>Your progress is stored on your device; when there is an internet connection, it is also backed up on Unity's server. If you are signed in to Google Play Games (Android) or Game Center (iOS) on your phone, your save is linked to that account automatically: on a new phone, or after deleting and reinstalling the game, just open the game with the same account and your save comes back while you are online. Moving between Android and iPhone is not possible. If you run into a problem, write to us at <a href="mailto:{EMAIL}?subject=Penguin%20Rush%20support">{EMAIL}</a>.</p>
 <h3>Are there purchases or ads?</h3>
-<p>There are no forced ads. After a race, you can choose to watch a rewarded ad to double the fish from that race (at most 5 times a day). In the Fish Market (Balık Pazarı) you can buy fish packs with real money. Hats, costumes and looks only change your appearance; no purchase gives an in-game advantage. On Android you can change your ad preference (interest-based / general) under AYARLAR (Settings) &gt; BİLGİ (Info); on iOS ads are always general.</p>
+<p>There are no forced ads. After a race, you can choose to watch a rewarded ad to double the fish from that race (at most 5 times a day). You can also double your daily login reward with one ad (once a day) and get 30 free fish for an ad in the fish packs window (at most 3 times a day). In the Fish Market (Balık Pazarı) you can buy fish packs with real money. Hats, costumes and looks only change your appearance; no purchase gives an in-game advantage. On Android you can change your ad preference (interest-based / general) under AYARLAR (Settings) &gt; BİLGİ (Info); on iOS ads are always general.</p>
 <h3>How do I delete my data?</h3>
 <p>In the game: AYARLAR (Settings) &gt; BİLGİ (Info) &gt; VERİLERİMİ SİL (Delete my data). See the <a href="../delete/">data deletion page</a> for details.</p>
 <p class="meta">For privacy details, see the <a href="../privacy/">privacy policy</a>.</p>
@@ -760,7 +762,7 @@ def pr_delete(lang):
 <li>Alttaki <strong>BİLGİ</strong> düğmesine dokun.</li>
 <li><strong>VERİLERİMİ SİL</strong>'e dokun, <strong>DEVAM ET</strong> ve <strong>EVET, HEPSİNİ SİL</strong> ile onayla.</li>
 </ol>
-<p>Bu cihazdaki tüm ilerlemen (balık, seviye, kıyafetler, kupalar, rekorlar) ve ayarların (reklam tercihin dahil) hemen silinir. Daha önce online oynadıysan oyuncu kimliğin, kimliğe bağlı bulut ilerlemen, sıralamadaki yerin ve Google Play Games / Game Center bağlantısı da Unity'den kalıcı olarak silinir. Kimliği silmek için internet gerekir; internet yoksa oyun hiçbir şeyi silmeden bunu söyler, bağlanıp tekrar denersin.</p>
+<p>Bu cihazdaki tüm ilerlemen (balık, seviye, kıyafetler, kupalar, rekorlar) ve ayarların (reklam tercihin dahil) hemen silinir. Daha önce online oynadıysan oyuncu kimliğin, kimliğe bağlı bulut ilerlemen, sıralamadaki yerin, gönderdiğin yarış raporları ve Google Play Games / Game Center bağlantısı da Unity'den kalıcı olarak silinir. Önce sunucudaki veriler silinir. Bunun için internet gerekir; sunucu silemezse oyun hiçbir şeyi silmeden bunu söyler, bağlanıp tekrar denersin.</p>
 <h2>2. Oyunu kaldırdıysan</h2>
 <p>Cihazdaki kayıt, uygulamayı kaldırınca silinir. Sunucudaki kayıt ise kaldırmayla gitmez; ne olacağı kaydının bir platform hesabına bağlı olup olmadığına göre değişir:</p>
 <h3>Kaydın Google Play Games ya da Game Center hesabına bağlıysa</h3>
@@ -772,7 +774,7 @@ def pr_delete(lang):
 <ul>
 <li>Cihazdaki oyun ilerlemen ve ayarların (reklam tercihin dahil),</li>
 <li>Unity Authentication'daki oyuncu kimliğin ve varsa Google Play Games / Game Center bağlantısı (online oynadıysan),</li>
-<li>Bu kimliğe bağlı bulut ilerlemen (balık, kıyafetler, kupalar, sezon puanı, oyuncu adın) ve sıralamadaki yerin.</li>
+<li>Bu kimliğe bağlı bulut ilerlemen (balık, kıyafetler, kupalar, sezon puanı, oyuncu adın), sıralamadaki yerin ve gönderdiğin yarış raporları.</li>
 </ul>
 <h2>Zaten saklanmayan veriler</h2>
 <ul>
@@ -781,7 +783,8 @@ def pr_delete(lang):
 <h2>Silinmeyen ya da bizim silemeyeceğimiz veriler</h2>
 <ul>
 <li><strong>Cihazdaki kayıt:</strong> uygulamayı kaldırınca ya da verilerini temizleyince silinir.</li>
-<li><strong>Satın alma kayıtları:</strong> Google Play ve Apple, alımları kendi kurallarıyla tutar; ödeme bilgisi bize hiç gelmez.</li>
+<li><strong>Satın alma kayıtları:</strong> Google Play ve Apple, alımları kendi kurallarıyla tutar; ödeme bilgisi bize hiç gelmez. Sunucumuz da her alımın işlem anahtarını ve hangi oyuncu numarasında kullanıldığını saklar; böylece aynı makbuz ikinci kez kullanılamaz. Bu kayıt ad, e-posta veya ödeme bilgisi içermez ve silme sonrasında artık kimseye bağlanmayan bir numarayı gösterir.</li>
+<li><strong>Diğer oyuncuların yarış raporları:</strong> seninle aynı yarışta olan oyuncuların gönderdiği bitiş sırasında senin rastgele oyuncu numaran geçebilir. Bu raporlar onlara aittir ve ad içermez.</li>
 <li><strong>Google Play Games ve Game Center hesabın:</strong> Google'a ve Apple'a aittir. Oyun yalnızca bu hesapla bağlantısını siler; hesabın kendisi ve oradaki oyun geçmişi Google'ın ya da Apple'ın ayarlarından yönetilir.</li>
 <li><strong>Reklam verileri:</strong> reklam ağlarındadır; cihazının reklam ayarlarını ve <a href="https://unity.com/legal/privacy-policy">Unity gizlilik politikasındaki</a> talep seçeneklerini kullan.</li>
 </ul>
@@ -799,7 +802,7 @@ def pr_delete(lang):
 <li>Tap the <strong>BİLGİ</strong> (Info) button at the bottom.</li>
 <li>Tap <strong>VERİLERİMİ SİL</strong> (Delete my data), then confirm with <strong>DEVAM ET</strong> (Continue) and <strong>EVET, HEPSİNİ SİL</strong> (Yes, delete everything).</li>
 </ol>
-<p>All your progress on this device (fish, level, outfits, trophies, records) and your settings (including your ad preference) are deleted right away. If you have played online, your player ID, the cloud save linked to it, your place on the leaderboard and the Google Play Games / Game Center link are also permanently deleted from Unity. Deleting the ID needs an internet connection; without one, the game tells you so without deleting anything, and you can connect and try again.</p>
+<p>All your progress on this device (fish, level, outfits, trophies, records) and your settings (including your ad preference) are deleted right away. If you have played online, your player ID, the cloud save linked to it, your place on the leaderboard, the race reports you sent and the Google Play Games / Game Center link are also permanently deleted from Unity. The server data is deleted first. This needs an internet connection; if the server cannot delete it, the game tells you so without deleting anything, and you can connect and try again.</p>
 <h2>2. If you have uninstalled the game</h2>
 <p>The save on your device is deleted when you uninstall the app. The save on the server does not go away with uninstalling; what happens depends on whether your save is linked to a platform account:</p>
 <h3>If your save is linked to Google Play Games or Game Center</h3>
@@ -811,7 +814,7 @@ def pr_delete(lang):
 <ul>
 <li>Your game progress and settings on the device (including your ad preference),</li>
 <li>Your player ID in Unity Authentication and, if there is one, its Google Play Games / Game Center link (if you played online),</li>
-<li>The cloud save linked to this ID (fish, outfits, trophies, season points, player name) and your place on the leaderboard.</li>
+<li>The cloud save linked to this ID (fish, outfits, trophies, season points, player name), your place on the leaderboard and the race reports you sent.</li>
 </ul>
 <h2>Data that is not kept in the first place</h2>
 <ul>
@@ -820,7 +823,8 @@ def pr_delete(lang):
 <h2>Data that is not deleted, or that we cannot delete</h2>
 <ul>
 <li><strong>The save on your device:</strong> deleted when you uninstall the app or clear its data.</li>
-<li><strong>Purchase records:</strong> kept by Google Play and Apple under their own rules; your payment details never reach us.</li>
+<li><strong>Purchase records:</strong> kept by Google Play and Apple under their own rules; your payment details never reach us. Our server also keeps each purchase's transaction key and the player number it was used on, so the same receipt cannot be used twice. This record contains no name, email or payment details, and after deletion it points to a number no longer linked to anyone.</li>
+<li><strong>Other players' race reports:</strong> the finishing order sent by players who raced with you may include your random player number. These reports belong to them and contain no names.</li>
 <li><strong>Your Google Play Games and Game Center account:</strong> belongs to Google and Apple. The game deletes only its link to that account; the account itself and the game history there are managed in Google's or Apple's settings.</li>
 <li><strong>Advertising data:</strong> held by ad networks; use your device's ad settings and the request options in <a href="https://unity.com/legal/privacy-policy">Unity's privacy policy</a>.</li>
 </ul>

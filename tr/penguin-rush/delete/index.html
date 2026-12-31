@@ -27,7 +27,7 @@
 <li>Alttaki <strong>BİLGİ</strong> düğmesine dokun.</li>
 <li><strong>VERİLERİMİ SİL</strong>'e dokun, <strong>DEVAM ET</strong> ve <strong>EVET, HEPSİNİ SİL</strong> ile onayla.</li>
 </ol>
-<p>Bu cihazdaki tüm ilerlemen (balık, seviye, kıyafetler, kupalar, rekorlar) ve ayarların (reklam tercihin dahil) hemen silinir. Daha önce online oynadıysan oyuncu kimliğin, kimliğe bağlı bulut ilerlemen, sıralamadaki yerin ve Google Play Games / Game Center bağlantısı da Unity'den kalıcı olarak silinir. Kimliği silmek için internet gerekir; internet yoksa oyun hiçbir şeyi silmeden bunu söyler, bağlanıp tekrar denersin.</p>
+<p>Bu cihazdaki tüm ilerlemen (balık, seviye, kıyafetler, kupalar, rekorlar) ve ayarların (reklam tercihin dahil) hemen silinir. Daha önce online oynadıysan oyuncu kimliğin, kimliğe bağlı bulut ilerlemen, sıralamadaki yerin, gönderdiğin yarış raporları ve Google Play Games / Game Center bağlantısı da Unity'den kalıcı olarak silinir. Önce sunucudaki veriler silinir. Bunun için internet gerekir; sunucu silemezse oyun hiçbir şeyi silmeden bunu söyler, bağlanıp tekrar denersin.</p>
 <h2>2. Oyunu kaldırdıysan</h2>
 <p>Cihazdaki kayıt, uygulamayı kaldırınca silinir. Sunucudaki kayıt ise kaldırmayla gitmez; ne olacağı kaydının bir platform hesabına bağlı olup olmadığına göre değişir:</p>
 <h3>Kaydın Google Play Games ya da Game Center hesabına bağlıysa</h3>
@@ -39,7 +39,7 @@
 <ul>
 <li>Cihazdaki oyun ilerlemen ve ayarların (reklam tercihin dahil),</li>
 <li>Unity Authentication'daki oyuncu kimliğin ve varsa Google Play Games / Game Center bağlantısı (online oynadıysan),</li>
-<li>Bu kimliğe bağlı bulut ilerlemen (balık, kıyafetler, kupalar, sezon puanı, oyuncu adın) ve sıralamadaki yerin.</li>
+<li>Bu kimliğe bağlı bulut ilerlemen (balık, kıyafetler, kupalar, sezon puanı, oyuncu adın), sıralamadaki yerin ve gönderdiğin yarış raporları.</li>
 </ul>
 <h2>Zaten saklanmayan veriler</h2>
 <ul>
@@ -48,7 +48,8 @@
 <h2>Silinmeyen ya da bizim silemeyeceğimiz veriler</h2>
 <ul>
 <li><strong>Cihazdaki kayıt:</strong> uygulamayı kaldırınca ya da verilerini temizleyince silinir.</li>
-<li><strong>Satın alma kayıtları:</strong> Google Play ve Apple, alımları kendi kurallarıyla tutar; ödeme bilgisi bize hiç gelmez.</li>
+<li><strong>Satın alma kayıtları:</strong> Google Play ve Apple, alımları kendi kurallarıyla tutar; ödeme bilgisi bize hiç gelmez. Sunucumuz da her alımın işlem anahtarını ve hangi oyuncu numarasında kullanıldığını saklar; böylece aynı makbuz ikinci kez kullanılamaz. Bu kayıt ad, e-posta veya ödeme bilgisi içermez ve silme sonrasında artık kimseye bağlanmayan bir numarayı gösterir.</li>
+<li><strong>Diğer oyuncuların yarış raporları:</strong> seninle aynı yarışta olan oyuncuların gönderdiği bitiş sırasında senin rastgele oyuncu numaran geçebilir. Bu raporlar onlara aittir ve ad içermez.</li>
 <li><strong>Google Play Games ve Game Center hesabın:</strong> Google'a ve Apple'a aittir. Oyun yalnızca bu hesapla bağlantısını siler; hesabın kendisi ve oradaki oyun geçmişi Google'ın ya da Apple'ın ayarlarından yönetilir.</li>
 <li><strong>Reklam verileri:</strong> reklam ağlarındadır; cihazının reklam ayarlarını ve <a href="https://unity.com/legal/privacy-policy">Unity gizlilik politikasındaki</a> talep seçeneklerini kullan.</li>
 </ul>

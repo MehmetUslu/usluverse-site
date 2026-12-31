@@ -50,13 +50,14 @@
 <p>Your game progress is stored on Unity's servers under your anonymous player ID, using Unity <strong>Cloud Code</strong> (the "PenguenProgress" module):</p>
 <ul>
 <li><strong>Data stored:</strong> your game progress (fish, level/XP, owned outfits, trophy and league information, season points, quests, records, achievements) and the player name you chose. This is not a sign-up form; it contains no name, email or phone number.</li>
+<li><strong>Race reports:</strong> when a public race ends, each player's game reports the finishing order (player numbers and times) to the server; season points are awarded when most players report the same order. These reports contain no names, only random player numbers.</li>
 <li><strong>Leaderboard:</strong> the season leaderboard shows the names and points of the top 10 players, plus your own rank. Other players see only this name and this score about you.</li>
 <li><strong>How it works:</strong> every race and reward produces a command that changes your progress; commands are sent to the server while you are online. Without internet they wait on your device and are sent when the connection returns.</li>
 <li><strong>Retention:</strong> the cloud save and the anonymous player ID are kept until you delete your data (see Data retention and deletion).</li>
 </ul>
 
 <h2>Ads</h2>
-<p>There are no forced ads in the game. There are only rewarded ads, shown only when you ask for one: after a race you can double that race's fish (at most 5 times a day). Until you tap the ad button, the ad software is never started.</p>
+<p>There are no forced ads in the game. There are only rewarded ads, shown only when you ask for one: after a race you can double that race's fish (at most 5 times a day); you can double your daily login reward with one ad (once a day); and in the fish packs window of the Fish Market you can watch an ad for 30 free fish (at most 3 times a day). Until you tap the ad button, the ad software is never started.</p>
 <ul>
 <li><strong>Ad network:</strong> ads come from the <strong>Unity Ads</strong> network through the Unity <strong>LevelPlay</strong> ad mediation service.</li>
 <li><strong>Ad preference:</strong> before your first ad you are asked once whether ads should be chosen by your interests (personalized) or general. Both choices give the same reward. You can change your choice later in the AYARLAR (Settings) &gt; BİLGİ (Info) screen. <strong>On iOS</strong> you are not asked: ads are always general and never chosen by your interests.</li>
@@ -75,7 +76,7 @@
 
 <h2>Data retention and deletion</h2>
 <ul>
-<li><strong>In the game:</strong> AYARLAR (Settings) &gt; BİLGİ (Info) &gt; VERİLERİMİ SİL (Delete my data). This deletes your progress and settings on this device. If you have played online, your anonymous player ID, the cloud save linked to it, your place on the leaderboard and the Google Play Games / Game Center link are also permanently deleted from Unity (this needs an internet connection; without one, the game warns you and deletes nothing).</li>
+<li><strong>In the game:</strong> AYARLAR (Settings) &gt; BİLGİ (Info) &gt; VERİLERİMİ SİL (Delete my data). This deletes your progress and settings on this device. If you have played online, your anonymous player ID, the cloud save linked to it, your place on the leaderboard, the race reports you sent and the Google Play Games / Game Center link are also permanently deleted from Unity. The server data is deleted first; if the server cannot delete it (for example without internet), the game warns you and deletes nothing.</li>
 <li><strong>By uninstalling the app:</strong> the save and your ad preference on your device are deleted. The ID and cloud save on the server do not go away with uninstalling. If your save is linked to your Google Play Games or Game Center account, reinstalling the game and opening it with the same account brings your save back, and you can then delete it with the steps above. For details and requests, see the <a href="../delete/">data deletion page</a>. We respond to requests within 30 days.</li>
 <li>Room information is deleted when the room closes. The cloud save and the anonymous player ID are kept at Unity until you delete them.</li>
 </ul>
