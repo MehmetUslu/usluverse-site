@@ -139,7 +139,7 @@ def page(lang, path, title, body, desc, game=True, g=None):
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="{g['theme'] if game else '#050B24'}">
 <link rel="alternate" hreflang="{alt_lang}" href="{other}">
-<link rel="preload" href="{root}assets/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}assets/baloo2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/style.css">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
@@ -177,7 +177,7 @@ def studio(lang):
 <div class="s-copy"><span class="pill">{t['s_soon']}</span><h2><span class="game-logo big">Snip<b>&amp;</b>Spa</span><small>Salon Tycoon</small></h2><p>{t['s_game_desc']}</p><span class="gold-btn">{t['s_game_cta']}</span></div>
 </a>
 <a class="s-game pr" href="{PR['slug']}">
-<div class="s-art"><img src="{root}assets/pr-menu.jpg" alt="{P[lang]['alt_menu']}" width="540" height="1168"><img src="{root}assets/pr-race.jpg" alt="{P[lang]['alt_race']}" width="540" height="1168"></div>
+<div class="s-art"><img src="{root}assets/pr-ios-{lang}-menu.jpg" alt="{P[lang]['alt_menu']}" width="540" height="1173"><img src="{root}assets/pr-ios-{lang}-race2.jpg" alt="{P[lang]['alt_race']}" width="540" height="1173"></div>
 <div class="s-copy"><span class="pill">{t['s_soon']}</span><h2><span class="game-logo big">{PR['logo']}</span><small>{P[lang]['sub']}</small></h2><p>{P[lang]['s_desc']}</p><span class="gold-btn">{t['s_game_cta']}</span></div>
 </a>
 </section>
@@ -508,7 +508,10 @@ P = {
   "shots_h": "A peek inside",
   "alt_menu": "Penguin Rush main menu with a penguin on its sled",
   "alt_race": "A penguin sliding down an icy city street in the rain",
-  "alt_wardrobe": "The wardrobe with hats and costumes",
+  "alt_wardrobe": "The Penguin Workshop with colors, costumes and hats",
+  "alt_map": "The track map with worlds to unlock",
+  "alt_market": "The Fish Market",
+  "alt_race3": "A speed boost while collecting fish on a rainy street",
  },
  "tr": {
   "sub": "Online kızak yarışı",
@@ -525,9 +528,22 @@ P = {
   "shots_h": "İçeriden kareler",
   "alt_menu": "Kızağının üstünde bir penguenle Penguin Rush ana menüsü",
   "alt_race": "Yağmurda buzlu bir şehir caddesinden kayan penguen",
-  "alt_wardrobe": "Şapka ve kostümlerle gardırop",
+  "alt_wardrobe": "Renk, kostüm ve şapkalarla Penguen Atölyesi",
+  "alt_map": "Açılacak dünyalarla pist haritası",
+  "alt_market": "Balık Pazarı",
+  "alt_race3": "Yağmurlu caddede balık toplarken hız atağı",
  },
 }
+
+def pr_shots(root, lang, p):
+    """Mağaza görüntüleri: iPhone ve Android, her biri 6 kare (oyunun diline göre)."""
+    keys = [("menu", "alt_menu"), ("race2", "alt_race"), ("race3", "alt_race3"), ("wardrobe", "alt_wardrobe"), ("map", "alt_map"), ("market", "alt_market")]
+    rows = []
+    for plat, label, h in (("ios", "iPhone", 1173), ("android", "Android", 960)):
+        imgs = "".join(f'<img src="{root}assets/pr-{plat}-{lang}-{k}.jpg" alt="{p[a]}" width="540" height="{h}" loading="lazy">' for k, a in keys)
+        rows.append(f'<h3 class="plat">{label}</h3>\n<div class="shot-grid">{imgs}</div>')
+    return "\n".join(rows)
+
 
 def pr_home(lang):
     t, p = T[lang], P[lang]
@@ -541,7 +557,7 @@ def pr_home(lang):
 <p class="lead">{p['lead']}</p>
 <p class="gold-btn static">{t['soon']}</p>
 </div>
-<div class="phone"><img src="{root}assets/pr-race.jpg" alt="{p['alt_race']}" width="540" height="1168"></div>
+<div class="phone"><img src="{root}assets/pr-ios-{lang}-race2.jpg" alt="{p['alt_race']}" width="540" height="1173"></div>
 </div></section>
 <div class="floor" aria-hidden="true"></div>
 <section class="wrap"><ul class="features">{feats}</ul></section>
@@ -551,11 +567,7 @@ def pr_home(lang):
 </div></section>
 <section class="wrap shots">
 <h2>{p['shots_h']}</h2>
-<div class="shot-row">
-<img src="{root}assets/pr-menu.jpg" alt="{p['alt_menu']}" width="540" height="1168" loading="lazy">
-<img src="{root}assets/pr-race.jpg" alt="{p['alt_race']}" width="540" height="1168" loading="lazy">
-<img src="{root}assets/pr-wardrobe.jpg" alt="{p['alt_wardrobe']}" width="540" height="960" loading="lazy">
-</div>
+{pr_shots(root, lang, p)}
 </section>
 """
     return page(lang, "", PR["name"], body, p["tag"], g=PR)
