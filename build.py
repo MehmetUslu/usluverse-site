@@ -581,13 +581,14 @@ def pr_privacy(lang):
 </ul>
 
 <h2>Online oynadığınızda</h2>
-<p>HIZLI OYNA veya ARKADAŞLARLA ile online yarıştığınızda oyun Unity Gaming Services hizmetlerini kullanır:</p>
+<p>ONLINE YARIŞ veya ARKADAŞLARLA ile online yarıştığınızda oyun Unity Gaming Services hizmetlerini kullanır:</p>
 <ul>
 <li><strong>Anonim oyuncu kimliği:</strong> Unity <strong>Authentication</strong> size otomatik olarak anonim bir oyuncu kimliği verir. Sizden giriş, e-posta veya şifre istenmez. Oda kurmak, eşleşmek, bulut kaydı ve sıralama aynı kimliği kullanır.</li>
 <li><strong>Google Play Games / Game Center:</strong> Cihazınızda Google Play Games'e (Android) ya da Game Center'a (iOS) giriş yaptıysanız oyun, anonim oyuncu kimliğinizi bu hesabın oyuncu kimliğine kendiliğinden bağlar. Böylece oyunu silip yeniden yüklediğinizde ilerlemeniz geri gelir. Oyun bunun için ayrı bir giriş ekranı açmaz; Google ya da Apple'dan adınızı, e-postanızı veya arkadaş listenizi almaz, yalnızca platformun verdiği oyuncu kimliğini Unity Authentication'da saklar.</li>
 <li><strong>Oda ve eşleşme:</strong> Unity <strong>Multiplayer Services</strong> oyuncuları aynı odada buluşturur. Oda bilgileri (oda kodu, oyuncu sayısı, oyun sürümü) yarış süresince tutulur ve oda kapanınca silinir.</li>
 <li><strong>Bağlantı:</strong> Telefonlar Unity <strong>Relay</strong> sunucuları üzerinden birbirine bağlanır. Diğer oyuncular IP adresinizi görmez. Yarış, odayı kuran oyuncunun telefonunda yürür; yarış sırasında penguenlerin konumu, hareketleri ve eşyaları gibi oyun bilgileri oyuncular arasında aktarılır.</li>
 <li><strong>Oyuncu adı:</strong> Seçtiğiniz oyuncu adı (3–12 karakter) yarıştaki diğer oyunculara lobide ve sonuç tablosunda gösterilir. Ad cihazınızda saklanır; bulut kaydınızın parçası olarak sunucuda da tutulur ve sezon sıralamasında diğer oyunculara görünür. Uygunsuz kelimeler süzülür. Gerçek adınızı kullanmamanızı öneririz.</li>
+<li><strong>Oyuncu adı bildirme ve gizleme:</strong> Uygunsuz bir ad görürseniz AYARLAR &gt; BİLGİ &gt; OYUNCU BİLDİR'den bize e-postayla bildirebilir ya da o adı kendi cihazınızda gizleyebilirsiniz (gizlenen ad her yerde "Penguen" görünür). Son gördüğünüz adların listesi ve gizlediğiniz adlar yalnız cihazınızda tutulur. Bildirimleri inceler, uygunsuz adı kaldırırız.</li>
 <li>Unity bu hizmetleri çalıştırırken IP adresinizden kaba konum (en yakın sunucuyu seçmek için) ve tanı bilgisi işleyebilir.</li>
 </ul>
 <p>Oyunda sohbet, sesli konuşma veya oyuncular arası mesajlaşma yoktur.</p>
@@ -603,7 +604,7 @@ def pr_privacy(lang):
 </ul>
 
 <h2>Reklamlar</h2>
-<p>Oyunda zorunlu reklam yoktur. Yalnızca ödüllü reklam vardır ve yalnız siz istediğinizde gösterilir: yarış sonunda 2 KATINA ÇIKAR'a dokunarak son yarışın balığını ikiye katlayabilirsiniz (günde en çok 5 kez); günlük giriş ödülünü bir reklamla ikiye katlayabilirsiniz (günde 1 kez); Balık Pazarı'ndaki balık paketleri penceresinde reklam izleyip ücretsiz 30 balık alabilirsiniz (günde en çok 3 kez). Reklam izlemedikçe reklam yazılımı hiç başlatılmaz.</p>
+<p>Oyunda zorunlu reklam yoktur. Yalnızca ödüllü reklam vardır ve yalnız siz istediğinizde gösterilir: yarış sonunda 2 KATINA ÇIKAR'a dokunarak son yarışın balığını ikiye katlayabilirsiniz (günde en çok 5 kez); günlük giriş ödülünü bir reklamla ikiye katlayabilirsiniz (günde 1 kez); Balık Pazarı'ndaki balık paketleri penceresinde reklam izleyip ücretsiz 30 balık alabilirsiniz (günde en çok 3 kez). Reklam izlemedikçe reklam yazılımı hiç başlatılmaz. Uygunsuz ya da yaşa uygun olmayan bir reklam görürseniz AYARLAR &gt; BİLGİ &gt; REKLAM BİLDİR'den bize yazabilirsiniz.</p>
 <ul>
 <li><strong>Reklam ağı:</strong> reklamlar Unity <strong>LevelPlay</strong> reklam aracılık hizmeti üzerinden <strong>Unity Ads</strong> ağından gelir.</li>
 <li><strong>Reklam tercihi:</strong> ilk reklamdan önce bir kez sorulur: reklamlar ilgi alanınıza göre (kişiselleştirilmiş) mi, genel mi gösterilsin. İki seçenek de aynı ödülü verir. Kararınızı daha sonra AYARLAR &gt; BİLGİ ekranından değiştirebilirsiniz. <strong>iOS'ta</strong> bu soru sorulmaz: reklamlar her zaman genel gösterilir, ilgi alanına göre seçilmez.</li>
@@ -616,6 +617,7 @@ def pr_privacy(lang):
 
 <h2>Unity</h2>
 <p>Kimlik doğrulama, bulut kaydı, sıralama, çok oyunculu hizmetler, reklam ve satın alma Unity Technologies tarafından sağlanır ve Unity gizlilik politikasına tabidir. Unity oyun motoru ayrıca cihaz modeli ve işletim sistemi sürümü gibi anonim donanım istatistikleri toplayabilir. Ayrıntılar: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></p>
+<p><strong>Veri paylaştığımız üçüncü taraflar:</strong> verilerinizi yalnız bu politikada anlatılan hizmetleri sağlamak için ve yalnız bu politikadakiyle aynı ya da eşdeğer koruma sağlayan hizmet sağlayıcılarla paylaşırız: Unity Technologies (kendi gizlilik politikası ve veri işleme şartlarıyla), ödeme ve platform hesabı için Google ve Apple (kendi kurallarıyla). Verilerinizi satmayız; başka kimseyle paylaşmayız.</p>
 
 <h2>ABD'de oturan kullanıcılar (CCPA)</h2>
 <p>Kişisel verilerinizi satmıyoruz. Reklam tercihinizde genel reklamı seçtiyseniz oyun, reklam SDK'sına ABD için "verilerimi satma / paylaşma" sinyalini gönderir. Kişiselleştirilmiş reklam seçmek yalnızca reklamların ilgi alanınıza göre gösterilmesine izin verir; bu bir veri satışı değildir.</p>
@@ -651,13 +653,14 @@ def pr_privacy(lang):
 </ul>
 
 <h2>When you play online</h2>
-<p>When you race online with HIZLI OYNA (Quick Play) or ARKADAŞLARLA (With Friends), the game uses Unity Gaming Services:</p>
+<p>When you race online with ONLINE RACE or WITH FRIENDS, the game uses Unity Gaming Services:</p>
 <ul>
 <li><strong>Anonymous player ID:</strong> Unity <strong>Authentication</strong> automatically gives you an anonymous player ID. You are not asked to sign in or for an email or password. Rooms, matchmaking, cloud save and leaderboards all use the same ID.</li>
 <li><strong>Google Play Games / Game Center:</strong> If you are signed in to Google Play Games (Android) or Game Center (iOS) on your device, the game automatically links your anonymous player ID to that account's player ID. This way your progress comes back if you delete and reinstall the game. The game does not open a separate sign-in screen for this; it does not get your name, email or friends list from Google or Apple, and stores only the player ID the platform provides, in Unity Authentication.</li>
 <li><strong>Rooms and matchmaking:</strong> Unity <strong>Multiplayer Services</strong> brings players together in the same room. Room information (room code, number of players, game version) is kept while the race lasts and deleted when the room closes.</li>
 <li><strong>Connection:</strong> Phones connect to each other through Unity <strong>Relay</strong> servers. Other players do not see your IP address. The race runs on the phone of the player who created the room; during the race, game information such as the penguins' positions, movements and items is exchanged between players.</li>
 <li><strong>Player name:</strong> The player name you choose (3–12 characters) is shown to the other players in the race, in the lobby and on the results table. The name is stored on your device; as part of your cloud save it is also kept on the server and shown to other players on the season leaderboard. Inappropriate words are filtered. We recommend not using your real name.</li>
+<li><strong>Reporting and hiding player names:</strong> If you see an inappropriate name, you can report it to us by email or hide it on your own device under SETTINGS &gt; INFO &gt; REPORT PLAYER (a hidden name shows as "Penguin" everywhere). The list of names you saw recently and the names you hid are kept only on your device. We review reports and remove inappropriate names.</li>
 <li>While running these services, Unity may process coarse location derived from your IP address (to pick the nearest server) and diagnostic information.</li>
 </ul>
 <p>The game has no chat, voice chat or messaging between players.</p>
@@ -673,10 +676,10 @@ def pr_privacy(lang):
 </ul>
 
 <h2>Ads</h2>
-<p>There are no forced ads in the game. There are only rewarded ads, shown only when you ask for one: after a race you can double that race's fish (at most 5 times a day); you can double your daily login reward with one ad (once a day); and in the fish packs window of the Fish Market you can watch an ad for 30 free fish (at most 3 times a day). Until you tap the ad button, the ad software is never started.</p>
+<p>There are no forced ads in the game. There are only rewarded ads, shown only when you ask for one: after a race you can double that race's fish (at most 5 times a day); you can double your daily login reward with one ad (once a day); and in the fish packs window of the Fish Market you can watch an ad for 30 free fish (at most 3 times a day). Until you tap the ad button, the ad software is never started. If you see an inappropriate or age-inappropriate ad, you can write to us under SETTINGS &gt; INFO &gt; REPORT AD.</p>
 <ul>
 <li><strong>Ad network:</strong> ads come from the <strong>Unity Ads</strong> network through the Unity <strong>LevelPlay</strong> ad mediation service.</li>
-<li><strong>Ad preference:</strong> before your first ad you are asked once whether ads should be chosen by your interests (personalized) or general. Both choices give the same reward. You can change your choice later in the AYARLAR (Settings) &gt; BİLGİ (Info) screen. <strong>On iOS</strong> you are not asked: ads are always general and never chosen by your interests.</li>
+<li><strong>Ad preference:</strong> before your first ad you are asked once whether ads should be chosen by your interests (personalized) or general. Both choices give the same reward. You can change your choice later in the SETTINGS (AYARLAR) &gt; INFO (BİLGİ) screen. <strong>On iOS</strong> you are not asked: ads are always general and never chosen by your interests.</li>
 <li><strong>Data the ad network may process:</strong> your advertising identifier (Advertising ID on Android; on iOS the game does not ask for permission and IDFA is not used), device and app information (device model, operating system and app version), IP address, and ad interactions. If you choose general ads, this data is not used to build an interest profile about you.</li>
 <li>Your rights and details: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></li>
 </ul>
@@ -686,13 +689,14 @@ def pr_privacy(lang):
 
 <h2>Unity</h2>
 <p>Authentication, cloud save, leaderboards, multiplayer services, ads and purchases are provided by Unity Technologies and governed by Unity's privacy policy. The Unity engine may also collect anonymous hardware statistics such as device model and operating system version. Details: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></p>
+<p><strong>Third parties we share data with:</strong> we share your data only to provide the services described in this policy, and only with service providers that give the same or equal protection as this policy: Unity Technologies (under its own privacy policy and data processing terms), and Google and Apple for payments and platform accounts (under their own rules). We do not sell your data and do not share it with anyone else.</p>
 
 <h2>Users in the United States (CCPA)</h2>
 <p>We do not sell your personal data. If you choose general ads in the ad preference, the game sends a "do not sell / do not share" signal to the ad SDK for the United States. Choosing personalized ads only allows ads to be shown based on your interests; it is not a sale of data.</p>
 
 <h2>Data retention and deletion</h2>
 <ul>
-<li><strong>In the game:</strong> AYARLAR (Settings) &gt; BİLGİ (Info) &gt; VERİLERİMİ SİL (Delete my data). This deletes your progress and settings on this device. If you have played online, your anonymous player ID, the cloud save linked to it, your place on the leaderboard, the race reports you sent and the Google Play Games / Game Center link are also permanently deleted from Unity. The server data is deleted first; if the server cannot delete it (for example without internet), the game warns you and deletes nothing.</li>
+<li><strong>In the game:</strong> SETTINGS (AYARLAR) &gt; INFO (BİLGİ) &gt; DELETE MY DATA (VERİLERİMİ SİL). This deletes your progress and settings on this device. If you have played online, your anonymous player ID, the cloud save linked to it, your place on the leaderboard, the race reports you sent and the Google Play Games / Game Center link are also permanently deleted from Unity. The server data is deleted first; if the server cannot delete it (for example without internet), the game warns you and deletes nothing.</li>
 <li><strong>By uninstalling the app:</strong> the save and your ad preference on your device are deleted. The ID and cloud save on the server do not go away with uninstalling. If your save is linked to your Google Play Games or Game Center account, reinstalling the game and opening it with the same account brings your save back, and you can then delete it with the steps above. For details and requests, see the <a href="{del_link}">data deletion page</a>. We respond to requests within {DAYS['en']}.</li>
 <li>Room information is deleted when the room closes. The cloud save and the anonymous player ID are kept at Unity until you delete them.</li>
 </ul>
@@ -711,40 +715,48 @@ def pr_support(lang):
     if lang == "tr":
         b = f"""<article class="wrap doc">
 <h1>Destek</h1>
-<p>Bir sorun mu yaşıyorsun, ya da bir önerin mi var? Bize <a href="mailto:{EMAIL}?subject=Penguin%20Rush%20destek">{EMAIL}</a> adresinden yaz. Cihaz modelini, işletim sistemi sürümünü, oyunun sürüm numarasını (AYARLAR &gt; BİLGİ ekranının altında) ve sorunu kısaca yazman işimizi hızlandırır.</p>
+<p>Bir sorun mu yaşıyorsun, ya da bir önerin mi var? Bize <a href="mailto:{EMAIL}?subject=Penguin%20Rush%20destek">{EMAIL}</a> adresinden yaz. Cihaz modelini, işletim sistemi sürümünü, oyunun sürüm numarasını (AYARLAR &gt; BİLGİ &gt; KÜNYE ekranında) ve sorunu kısaca yazman işimizi hızlandırır.</p>
 <h2>Sık sorulan sorular</h2>
 <h3>Arkadaşımla aynı yarışa nasıl girerim?</h3>
 <p>ARKADAŞLARLA'ya dokun, oda kur ve ekrandaki kodu arkadaşına gönder. Arkadaşın aynı ekrandan kodu girerek odana katılır. İkiniz de oyunun aynı sürümünü kullanmalısınız; biri eski sürümdeyse oyunu güncelleyin.</p>
 <h3>"Bağlantı kurulamadı" diyor.</h3>
 <p>İnternet bağlantını kontrol et ve tekrar dene. Mobil veri ya da başka bir Wi-Fi ağı denemek de işe yarayabilir. Sorun sürerse cihaz modeliyle birlikte bize yaz.</p>
 <h3>Online rakip bulamıyorum.</h3>
-<p>HIZLI OYNA birkaç saniye rakip arar. Kimse yoksa lobide bot ekleyip hemen başlayabilir ya da ÇEVRİMDIŞI modda botlara karşı oynayabilirsin.</p>
+<p>ONLINE YARIŞ birkaç saniye rakip arar. Kimse yoksa lobide bot ekleyip hemen başlayabilir ya da ÇEVRİMDIŞI modda (HIZLI YARIŞ) botlara karşı oynayabilirsin.</p>
 <h3>Telefonumu değiştirdim, ilerlemem ne olacak?</h3>
 <p>İlerlemen cihazında saklanır; internet varken Unity sunucusunda da yedeklenir. Telefonunda Google Play Games'e (Android) ya da Game Center'a (iOS) girdiysen kaydın bu hesaba kendiliğinden bağlanır: yeni telefonda ya da oyunu silip yeniden yükleyince aynı hesapla oyunu açman yeterli, internet varken kaydın geri gelir. Android'den iPhone'a ya da iPhone'dan Android'e taşıma yok. Sorun olursa <a href="mailto:{EMAIL}?subject=Penguin%20Rush%20destek">{EMAIL}</a> adresinden bize yaz.</p>
 <h3>Satın alma ya da reklam var mı?</h3>
 <p>Zorunlu reklam yok. Yarış sonunda istersen ödüllü reklam izleyip o yarışın balığını ikiye katlayabilirsin (günde en çok 5 kez). Günlük giriş ödülünü de bir reklamla ikiye katlayabilirsin (günde 1 kez) ve balık paketleri penceresinde reklam izleyip ücretsiz 30 balık alabilirsin (günde en çok 3 kez). Balık Pazarı'nda gerçek parayla balık paketi alınabilir. Şapka, kostüm ve görünüşler yalnız görünüşü değiştirir; hiçbir satın alma oyunda avantaj sağlamaz. Android'de reklam tercihini (ilgi alanına göre / genel) AYARLAR &gt; BİLGİ'den değiştirebilirsin; iOS'ta reklamlar hep genel.</p>
 <h3>Verilerimi nasıl silerim?</h3>
 <p>Oyunda AYARLAR &gt; BİLGİ &gt; VERİLERİMİ SİL. Ayrıntılar için <a href="../delete/">veri silme sayfasına</a> bak.</p>
+<h3>Uygunsuz bir oyuncu adı ya da reklam gördüm.</h3>
+<p>AYARLAR &gt; BİLGİ &gt; OYUNCU BİLDİR'de son gördüğün adlar listelenir: BİLDİR ile bize e-posta gönderebilir, GİZLE ile o adı kendi telefonunda "Penguen" olarak gösterebilirsin. Uygunsuz bir reklam için aynı ekrandaki REKLAM BİLDİR'e dokun ya da <a href="mailto:{EMAIL}?subject=Penguin%20Rush%20destek">{EMAIL}</a> adresine yaz. Bildirimleri en kısa sürede inceleriz.</p>
+<h3>Oyunun dilini nasıl değiştiririm?</h3>
+<p>Oyun telefonunun diline göre Türkçe ya da İngilizce açılır. AYARLAR ekranındaki dil düğmesiyle değiştirebilirsin.</p>
 <p class="meta">Gizlilikle ilgili ayrıntılar için <a href="../privacy/">gizlilik politikası</a>.</p>
 </article>"""
         return page("tr", "support/", "Destek", b, f"{n} destek ve sık sorulan sorular", g=PR)
     b = f"""<article class="wrap doc">
 <h1>Support</h1>
-<p>Having a problem, or have an idea? Write to us at <a href="mailto:{EMAIL}?subject=Penguin%20Rush%20support">{EMAIL}</a>. Including your device model, OS version, the game's version number (at the bottom of the AYARLAR &gt; BİLGİ screen) and a short description of the problem helps us answer faster.</p>
-<p class="meta">The game's menus are currently in Turkish. English names are given in brackets.</p>
+<p>Having a problem, or have an idea? Write to us at <a href="mailto:{EMAIL}?subject=Penguin%20Rush%20support">{EMAIL}</a>. Including your device model, OS version, the game's version number (on the SETTINGS &gt; INFO &gt; CREDITS screen) and a short description of the problem helps us answer faster.</p>
+<p class="meta">The game is in English and Turkish: it follows your phone's language, and you can switch it in SETTINGS. Turkish menu names are given in brackets.</p>
 <h2>Frequently asked questions</h2>
 <h3>How do I join the same race as my friend?</h3>
-<p>Tap ARKADAŞLARLA (With Friends), create a room and send the code on screen to your friend. Your friend enters the code on the same screen to join your room. You both need the same version of the game; if one of you has an older version, update the game.</p>
-<h3>It says "Bağlantı kurulamadı" (Could not connect).</h3>
+<p>Tap WITH FRIENDS (ARKADAŞLARLA), create a room and send the code on screen to your friend. Your friend enters the code on the same screen to join your room. You both need the same version of the game; if one of you has an older version, update the game.</p>
+<h3>It says "Couldn't connect" (Bağlantı kurulamadı).</h3>
 <p>Check your internet connection and try again. Trying mobile data or another Wi-Fi network can also help. If the problem continues, write to us with your device model.</p>
 <h3>I can't find online opponents.</h3>
-<p>HIZLI OYNA (Quick Play) searches for opponents for a few seconds. If nobody is around, you can add bots in the lobby and start right away, or play against bots in ÇEVRİMDIŞI (Offline) mode.</p>
+<p>ONLINE RACE (ONLINE YARIŞ) searches for opponents for a few seconds. If nobody is around, you can add bots in the lobby and start right away, or play against bots in OFFLINE (ÇEVRİMDIŞI) mode with QUICK RACE.</p>
 <h3>I changed my phone. What happens to my progress?</h3>
 <p>Your progress is stored on your device; when there is an internet connection, it is also backed up on Unity's server. If you are signed in to Google Play Games (Android) or Game Center (iOS) on your phone, your save is linked to that account automatically: on a new phone, or after deleting and reinstalling the game, just open the game with the same account and your save comes back while you are online. Moving between Android and iPhone is not possible. If you run into a problem, write to us at <a href="mailto:{EMAIL}?subject=Penguin%20Rush%20support">{EMAIL}</a>.</p>
 <h3>Are there purchases or ads?</h3>
-<p>There are no forced ads. After a race, you can choose to watch a rewarded ad to double the fish from that race (at most 5 times a day). You can also double your daily login reward with one ad (once a day) and get 30 free fish for an ad in the fish packs window (at most 3 times a day). In the Fish Market (Balık Pazarı) you can buy fish packs with real money. Hats, costumes and looks only change your appearance; no purchase gives an in-game advantage. On Android you can change your ad preference (interest-based / general) under AYARLAR (Settings) &gt; BİLGİ (Info); on iOS ads are always general.</p>
+<p>There are no forced ads. After a race, you can choose to watch a rewarded ad to double the fish from that race (at most 5 times a day). You can also double your daily login reward with one ad (once a day) and get 30 free fish for an ad in the fish packs window (at most 3 times a day). In the FISH MARKET (BALIK PAZARI) you can buy fish packs with real money. Hats, costumes and looks only change your appearance; no purchase gives an in-game advantage. On Android you can change your ad preference (interest-based / general) under SETTINGS (AYARLAR) &gt; INFO (BİLGİ); on iOS ads are always general.</p>
 <h3>How do I delete my data?</h3>
-<p>In the game: AYARLAR (Settings) &gt; BİLGİ (Info) &gt; VERİLERİMİ SİL (Delete my data). See the <a href="../delete/">data deletion page</a> for details.</p>
+<p>In the game: SETTINGS (AYARLAR) &gt; INFO (BİLGİ) &gt; DELETE MY DATA (VERİLERİMİ SİL). See the <a href="../delete/">data deletion page</a> for details.</p>
+<h3>I saw an inappropriate player name or ad.</h3>
+<p>SETTINGS &gt; INFO &gt; REPORT PLAYER lists the names you saw recently: REPORT sends us an email, HIDE shows that name as "Penguin" on your own phone. For an inappropriate ad, tap REPORT AD on the same screen or write to <a href="mailto:{EMAIL}?subject=Penguin%20Rush%20support">{EMAIL}</a>. We review reports as soon as possible.</p>
+<h3>How do I change the game's language?</h3>
+<p>The game opens in English or Turkish depending on your phone's language. You can switch it with the language button on the SETTINGS screen.</p>
 <p class="meta">For privacy details, see the <a href="../privacy/">privacy policy</a>.</p>
 </article>"""
     return page("en", "support/", "Support", b, f"{n} support and FAQ", g=PR)
@@ -795,18 +807,18 @@ def pr_delete(lang):
     b = f"""<article class="wrap doc">
 <h1>Data deletion</h1>
 <p>This page explains how to delete your data in <strong>{n}</strong>, developed by {DEV}.</p>
-<p class="meta">The game's menus are currently in Turkish. English names are given in brackets.</p>
+<p class="meta">The game is in English and Turkish: it follows your phone's language, and you can switch it in SETTINGS. Turkish menu names are given in brackets.</p>
 <h2>1. In the game (fastest)</h2>
 <ol>
-<li>Open the game and tap <strong>AYARLAR</strong> (Settings) on the main menu.</li>
-<li>Tap the <strong>BİLGİ</strong> (Info) button at the bottom.</li>
-<li>Tap <strong>VERİLERİMİ SİL</strong> (Delete my data), then confirm with <strong>DEVAM ET</strong> (Continue) and <strong>EVET, HEPSİNİ SİL</strong> (Yes, delete everything).</li>
+<li>Open the game and tap <strong>SETTINGS</strong> (AYARLAR) on the main menu.</li>
+<li>Tap the <strong>INFO</strong> (BİLGİ) button at the bottom.</li>
+<li>Tap <strong>DELETE MY DATA</strong> (VERİLERİMİ SİL), then confirm with <strong>CONTINUE</strong> (DEVAM ET) and <strong>YES, DELETE EVERYTHING</strong> (EVET, HEPSİNİ SİL).</li>
 </ol>
 <p>All your progress on this device (fish, level, outfits, trophies, records) and your settings (including your ad preference) are deleted right away. If you have played online, your player ID, the cloud save linked to it, your place on the leaderboard, the race reports you sent and the Google Play Games / Game Center link are also permanently deleted from Unity. The server data is deleted first. This needs an internet connection; if the server cannot delete it, the game tells you so without deleting anything, and you can connect and try again.</p>
 <h2>2. If you have uninstalled the game</h2>
 <p>The save on your device is deleted when you uninstall the app. The save on the server does not go away with uninstalling; what happens depends on whether your save is linked to a platform account:</p>
 <h3>If your save is linked to Google Play Games or Game Center</h3>
-<p>If you were signed in to Google Play Games (Android) or Game Center (iOS) on your phone while playing, the game has linked your save to that account automatically. Reinstall the game and open it while the same account is signed in on the phone and you are online: your save comes back. Then you can delete everything with the steps above (AYARLAR &gt; BİLGİ &gt; VERİLERİMİ SİL). If you open the game again after deleting, a brand-new, empty save starts.</p>
+<p>If you were signed in to Google Play Games (Android) or Game Center (iOS) on your phone while playing, the game has linked your save to that account automatically. Reinstall the game and open it while the same account is signed in on the phone and you are online: your save comes back. Then you can delete everything with the steps above (SETTINGS &gt; INFO &gt; DELETE MY DATA). If you open the game again after deleting, a brand-new, empty save starts.</p>
 <h3>If your save is not linked to a platform account</h3>
 <p>A player ID created without a platform account is not linked to your name, email or phone, and the game has no account name. This means we cannot tell which ID is yours and cannot delete it on your behalf. The ID is only a random player number and contains no personal information. When you uninstall the game, the key that opens this ID is removed from the device too, and the old ID is never used again. If you want the ID deleted as well, follow the steps above before uninstalling.</p>
 <p>For questions or requests, write to <a href="{mail}">{EMAIL}</a>. We respond within {DAYS['en']}.</p>
